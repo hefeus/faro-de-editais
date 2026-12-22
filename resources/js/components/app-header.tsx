@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { Menu, Search } from 'lucide-react';
+import { Bookmark, Menu, Search } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { SyncStatus } from '@/components/sync-status';
@@ -23,6 +23,7 @@ import { useInitials } from '@/hooks/use-initials';
 import { cn } from '@/lib/utils';
 import { login, register } from '@/routes';
 import { index as licitacoesIndex } from '@/routes/licitacoes';
+import { index as salvasIndex } from '@/routes/salvas';
 import type { BreadcrumbItem, NavItem } from '@/types';
 
 type Props = {
@@ -31,6 +32,7 @@ type Props = {
 
 const navItems: NavItem[] = [
     { title: 'Licitações', href: licitacoesIndex(), icon: Search },
+    { title: 'Salvas', href: salvasIndex(), icon: Bookmark },
 ];
 
 export function AppHeader({ breadcrumbs = [] }: Props) {

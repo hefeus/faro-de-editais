@@ -9,6 +9,7 @@ use App\Http\Resources\LicitacaoResource;
 use App\Integrations\Pncp\Data\Documento;
 use App\Integrations\Pncp\Data\Item;
 use App\Models\Licitacao;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -17,6 +18,7 @@ class LicitacaoController extends Controller
     public function index(ListLicitacoesRequest $request): Response
     {
         $licitacoes = Licitacao::query()
+            ->withSalvaPor($request->user())
             ->matching($request->filters())
             ->publicadasDesde($request->periodo()->inicio())
             ->ordenadasPor($request->ordenacao())
@@ -34,8 +36,10 @@ class LicitacaoController extends Controller
         ]);
     }
 
-    public function show(Licitacao $licitacao, FetchCompraDetalhes $fetchDetalhes): Response
+    public function show(Request $request, Licitacao $licitacao, FetchCompraDetalhes $fetchDetalhes): Response
     {
+        $licitacao->salva = $request->user()?->licitacoesSalvas()->whereKey($licitacao->getKey())->exists() ?? false;
+
         return Inertia::render('licitacoes/show', [
             'licitacao' => LicitacaoResource::make($licitacao)->resolve(),
             'informacaoComplementar' => $licitacao->informacao_complementar,

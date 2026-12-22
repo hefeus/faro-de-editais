@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 /**
  * @property int $id
@@ -42,6 +43,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property CarbonImmutable|null $atualizada_no_pncp_em
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
+ * @property bool|null $salva
  */
 #[Table('licitacoes')]
 #[Hidden(['search_vector'])]
@@ -55,6 +57,27 @@ class Licitacao extends Model
 {
     /** @use HasFactory<LicitacaoFactory> */
     use HasFactory;
+
+    /**
+     * @return BelongsToMany<User, $this>
+     */
+    public function salvaPor(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'saved_licitacoes')->withTimestamps();
+    }
+
+    /**
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function withSalvaPor(Builder $query, ?User $user): void
+    {
+        if ($user === null) {
+            return;
+        }
+
+        $query->withExists(['salvaPor as salva' => fn (Builder $query) => $query->whereKey($user->getKey())]);
+    }
 
     public function isAberta(): bool
     {

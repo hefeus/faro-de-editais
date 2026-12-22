@@ -1,18 +1,13 @@
 import { Link } from '@inertiajs/react';
 import { Clock, ExternalLink, Landmark, MapPin } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { BookmarkButton } from '@/components/bookmark-button';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { formatCurrency, formatDate, formatDateTime } from '@/lib/format';
 import { show } from '@/routes/licitacoes';
 import type { Licitacao } from '@/types';
 
-type Props = {
-    licitacao: Licitacao;
-    action?: ReactNode;
-};
-
-export function LicitacaoCard({ licitacao, action }: Props) {
+export function LicitacaoCard({ licitacao }: { licitacao: Licitacao }) {
     return (
         <article className="rounded-xl border bg-card p-5 shadow-xs transition-shadow hover:shadow-sm">
             <div className="flex items-start justify-between gap-4">
@@ -28,7 +23,7 @@ export function LicitacaoCard({ licitacao, action }: Props) {
                         Publicada em {formatDate(licitacao.publicada_em)}
                     </span>
                 </div>
-                {action}
+                <BookmarkButton licitacao={licitacao} />
             </div>
 
             <Link

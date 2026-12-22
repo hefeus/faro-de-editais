@@ -9,6 +9,7 @@ import {
     TriangleAlert,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { BookmarkButton } from '@/components/bookmark-button';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -158,6 +159,9 @@ export default function LicitacaoShow({
 
             <section className="rounded-xl border bg-card p-6">
                 <div className="flex flex-wrap items-center gap-2">
+                    <span className="order-last ml-auto">
+                        <BookmarkButton licitacao={licitacao} />
+                    </span>
                     <Badge variant={licitacao.aberta ? 'default' : 'secondary'}>
                         {licitacao.aberta ? 'Aberta' : 'Encerrada'}
                     </Badge>
