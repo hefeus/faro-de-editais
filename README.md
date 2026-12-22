@@ -9,6 +9,7 @@ O usuário busca pregões e concorrências, salva oportunidades, consulta os doc
 
 - **Painel público** com busca por palavra-chave, UF, período de publicação, "somente abertas" e ordenação.
 - **Detalhe da licitação** com os documentos do edital (Edital, Termo de Referência...) e a tabela de itens, carregados do PNCP sob demanda.
+- **Login com Google** (Socialite), além de e-mail e senha. Conta existente com o mesmo e-mail verificado é vinculada; quem tem 2FA ativo passa pelo desafio do código.
 - **Salvas:** o usuário logado marca licitações para acompanhar.
 - **Alertas diários:** às 7h de Brasília, um e-mail por alerta com as licitações novas que casam com os filtros. Sem novidade, sem e-mail.
 
@@ -29,14 +30,14 @@ O usuário busca pregões e concorrências, salva oportunidades, consulta os doc
 
 Decisões principais:
 
-| Decisão | Por quê |
-|---|---|
-| Sincronizar o PNCP no banco local, em vez de consultar ao vivo | A API não busca por texto e os alertas precisam comparar com o que já foi enviado. |
-| Busca full-text do PostgreSQL (`portuguese` + `unaccent`) | "pavimentacao trator" encontra "Pavimentação ... tratores" usando índice GIN. |
-| Um único `LicitacaoFilters` para o painel e os alertas | O e-mail envia exatamente o que o usuário veria no painel com os mesmos filtros. |
-| `alert_deliveries` com `unique(alert_id, licitacao_id)` | Rodar o resumo duas vezes não duplica e-mails. Usar o `created_at` local também pega publicações atrasadas e dias em que o sync falhou. |
-| `PncpClient` com modo lote e modo interativo | O PNCP responde 429 após uma rajada curta e não envia `Retry-After`. O sync espaça as requisições (3 s) e espera o limite passar. A tela de detalhe falha rápido e mostra um fallback. |
-| Modalidades competitivas (6, 4, 7, 5) | Dispensa e Inexigibilidade triplicam o volume e quase nunca aceitam novos fornecedores. A lista fica em `config/pncp.php`. |
+| Decisão                                                        | Por quê                                                                                                                                                                                |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sincronizar o PNCP no banco local, em vez de consultar ao vivo | A API não busca por texto e os alertas precisam comparar com o que já foi enviado.                                                                                                     |
+| Busca full-text do PostgreSQL (`portuguese` + `unaccent`)      | "pavimentacao trator" encontra "Pavimentação ... tratores" usando índice GIN.                                                                                                          |
+| Um único `LicitacaoFilters` para o painel e os alertas         | O e-mail envia exatamente o que o usuário veria no painel com os mesmos filtros.                                                                                                       |
+| `alert_deliveries` com `unique(alert_id, licitacao_id)`        | Rodar o resumo duas vezes não duplica e-mails. Usar o `created_at` local também pega publicações atrasadas e dias em que o sync falhou.                                                |
+| `PncpClient` com modo lote e modo interativo                   | O PNCP responde 429 após uma rajada curta e não envia `Retry-After`. O sync espaça as requisições (3 s) e espera o limite passar. A tela de detalhe falha rápido e mostra um fallback. |
+| Modalidades competitivas (6, 4, 7, 5)                          | Dispensa e Inexigibilidade triplicam o volume e quase nunca aceitam novos fornecedores. A lista fica em `config/pncp.php`.                                                             |
 
 ## Como rodar
 
@@ -57,6 +58,8 @@ php artisan schedule:work            # roda o sync a cada 30 min e os resumos à
 php artisan queue:work               # envia os e-mails da fila
 php artisan alerts:send-digests      # dispara os resumos agora, sem esperar as 7h
 ```
+
+Para o login com Google, crie um OAuth Client do tipo "Aplicativo da Web" no Google Cloud Console com o URI de redirecionamento `http://localhost:8000/auth/google/callback` e preencha `GOOGLE_CLIENT_ID` e `GOOGLE_CLIENT_SECRET` no `.env`.
 
 Por padrão os e-mails vão para `storage/logs/laravel.log` (`MAIL_MAILER=log`). Para vê-los no Mailpit, use `MAIL_MAILER=smtp` e abra http://localhost:8025.
 

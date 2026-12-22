@@ -11,6 +11,7 @@ import { register } from '@/routes';
 import { store } from '@/routes/login';
 import { request } from '@/routes/password';
 import PasskeyVerify from '@/components/passkey-verify';
+import { GoogleSignInButton } from '@/components/google-sign-in-button';
 
 type Props = {
     status?: string;
@@ -23,6 +24,8 @@ export default function Login({ status, canResetPassword }: Props) {
             <Head title="Log in" />
 
             <PasskeyVerify />
+
+            <GoogleSignInButton />
 
             <Form
                 {...store.form()}
