@@ -1,25 +1,102 @@
-<x-mail::message>
-# Novas licitações para o seu alerta
+@php
+    $teal = '#0f766e';
+    $ink = '#0f172a';
+    $muted = '#64748b';
+    $line = '#e2e8f0';
+    $font = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+    $timezone = config('pncp.timezone');
+@endphp
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>{{ $titulo }}</title>
+</head>
+<body style="margin:0; padding:0; background-color:#f1f5f9;">
+    <div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">{{ $titulo }} · {{ $descricaoFiltros }}</div>
 
-**Filtros:** {{ $alert->palavra_chave ? '"'.$alert->palavra_chave.'"' : 'qualquer objeto' }} · {{ $alert->uf?->value ?? 'todos os estados' }}{{ $alert->somente_abertas ? ' · somente abertas' : '' }}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f1f5f9">
+        <tr>
+            <td align="center" style="padding:24px 12px;">
+                <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px;">
+                    <tr>
+                        <td bgcolor="{{ $teal }}" style="padding:20px 28px; border-radius:12px 12px 0 0; font-family:{!! $font !!}; font-size:18px; font-weight:bold; color:#ffffff;">
+                            Radar <span style="color:#99f6e4;">Licitações</span>
+                        </td>
+                    </tr>
 
-@foreach ($licitacoes as $licitacao)
-<x-mail::panel>
-**[{{ $licitacao->objeto }}]({{ route('licitacoes.show', $licitacao) }})**
+                    <tr>
+                        <td bgcolor="#ffffff" style="padding:28px 28px 8px; font-family:{!! $font !!};">
+                            <h1 style="margin:0 0 8px; font-size:22px; line-height:28px; color:{{ $ink }};">{{ $titulo }}</h1>
+                            <p style="margin:0; font-size:14px; line-height:20px; color:{{ $muted }};">{{ $descricaoFiltros }}</p>
+                        </td>
+                    </tr>
 
-{{ $licitacao->orgao_nome }} · {{ $licitacao->municipio ? $licitacao->municipio.' / ' : '' }}{{ $licitacao->uf }}
+                    @foreach ($licitacoes as $licitacao)
+                        @php
+                            $aberta = $licitacao->isAberta();
+                            $local = $licitacao->municipio ? "{$licitacao->municipio}/{$licitacao->uf}" : $licitacao->uf;
+                            $valor = $licitacao->valor_estimado === null
+                                ? 'Não informado'
+                                : 'R$ '.number_format((float) $licitacao->valor_estimado, 2, ',', '.');
+                            $encerramento = $licitacao->encerramento_em?->timezone($timezone)->format('d/m/Y \à\s H:i') ?? 'Não informado';
+                        @endphp
+                        <tr>
+                            <td bgcolor="#ffffff" style="padding:12px 28px;">
+                                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid {{ $line }}; border-radius:10px;">
+                                    <tr>
+                                        <td style="padding:18px 20px; font-family:{!! $font !!};">
+                                            <p style="margin:0 0 10px; font-size:12px; line-height:16px; color:{{ $muted }};">
+                                                <span style="display:inline-block; padding:2px 8px; border-radius:999px; font-weight:bold; {{ $aberta ? 'background-color:#ccfbf1; color:#115e59;' : 'background-color:#f1f5f9; color:#475569;' }}">{{ $aberta ? 'Aberta' : 'Encerrada' }}</span>
+                                                &nbsp;{{ $licitacao->modalidade_nome }}
+                                            </p>
+                                            <a href="{{ route('licitacoes.show', $licitacao) }}" style="font-size:16px; line-height:22px; font-weight:bold; color:{{ $ink }}; text-decoration:none;">{{ Str::limit($licitacao->objeto, 180) }}</a>
+                                            <p style="margin:6px 0 14px; font-size:13px; line-height:18px; color:{{ $muted }};">{{ $licitacao->orgao_nome }}</p>
 
-Valor estimado: {{ $licitacao->valor_estimado === null ? 'não informado' : 'R$ '.number_format((float) $licitacao->valor_estimado, 2, ',', '.') }} · Encerramento: {{ $licitacao->encerramento_em?->timezone(config('pncp.timezone'))->format('d/m/Y H:i') ?? 'não informado' }}
-</x-mail::panel>
-@endforeach
+                                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:13px; line-height:18px;">
+                                                <tr>
+                                                    <td width="33%" valign="top" style="padding-right:8px; color:{{ $muted }};">Local<br><span style="color:{{ $ink }}; font-weight:bold;">{{ $local }}</span></td>
+                                                    <td width="34%" valign="top" style="padding-right:8px; color:{{ $muted }};">Valor estimado<br><span style="color:{{ $ink }}; font-weight:bold;">{{ $valor }}</span></td>
+                                                    <td width="33%" valign="top" style="color:{{ $muted }};">Encerramento<br><span style="color:{{ $ink }}; font-weight:bold;">{{ $encerramento }}</span></td>
+                                                </tr>
+                                            </table>
 
-@if ($restantes > 0)
-E mais {{ $restantes }} {{ $restantes === 1 ? 'licitação' : 'licitações' }} no painel.
-@endif
+                                            <p style="margin:14px 0 0; font-size:13px;">
+                                                <a href="{{ route('licitacoes.show', $licitacao) }}" style="color:{{ $teal }}; font-weight:bold; text-decoration:none;">Ver detalhes e edital &rarr;</a>
+                                            </p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    @endforeach
 
-<x-mail::button :url="$painelUrl">
-Ver todas no painel
-</x-mail::button>
+                    <tr>
+                        <td bgcolor="#ffffff" align="center" style="padding:20px 28px 32px; font-family:{!! $font !!};">
+                            @if ($restantes > 0)
+                                <p style="margin:0 0 16px; font-size:14px; color:{{ $muted }};">E mais {{ $restantes }} {{ $restantes === 1 ? 'licitação' : 'licitações' }} no painel.</p>
+                            @endif
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td bgcolor="{{ $teal }}" style="border-radius:8px;">
+                                        <a href="{{ $painelUrl }}" style="display:inline-block; padding:12px 24px; font-size:15px; font-weight:bold; color:#ffffff; text-decoration:none;">Ver todas no painel</a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
 
-Você recebe este e-mail porque criou um alerta no {{ config('app.name') }}. [Gerenciar alertas]({{ $alertasUrl }})
-</x-mail::message>
+                    <tr>
+                        <td style="padding:20px 28px; border-radius:0 0 12px 12px; font-family:{!! $font !!}; font-size:12px; line-height:18px; color:{{ $muted }}; text-align:center;">
+                            Você recebe este e-mail porque criou um alerta no {{ config('app.name') }}.<br>
+                            <a href="{{ $alertasUrl }}" style="color:{{ $teal }};">Gerenciar alertas</a>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

@@ -28,16 +28,18 @@ class DailyAlertDigest extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         $descricao = $this->alert->palavra_chave ?? $this->alert->uf?->value;
-        $novas = $this->total === 1 ? '1 nova licitação' : "{$this->total} novas licitações";
 
-        return new Envelope(subject: "{$novas} para \"{$descricao}\"");
+        return new Envelope(subject: "{$this->titulo()} para \"{$descricao}\"");
     }
 
     public function content(): Content
     {
         return new Content(
-            markdown: 'mail.alerts.daily-digest',
+            view: 'mail.alerts.daily-digest',
+            text: 'mail.alerts.daily-digest-text',
             with: [
+                'titulo' => $this->titulo(),
+                'descricaoFiltros' => $this->descricaoFiltros(),
                 'painelUrl' => route('licitacoes.index', array_filter([
                     ...$this->alert->filters()->toArray(),
                     'periodo' => '7d',
@@ -46,5 +48,19 @@ class DailyAlertDigest extends Mailable implements ShouldQueue
                 'restantes' => max(0, $this->total - $this->licitacoes->count()),
             ],
         );
+    }
+
+    private function titulo(): string
+    {
+        return $this->total === 1 ? '1 nova licitação' : "{$this->total} novas licitações";
+    }
+
+    private function descricaoFiltros(): string
+    {
+        return collect([
+            $this->alert->palavra_chave === null ? 'Qualquer objeto' : "Palavra-chave \"{$this->alert->palavra_chave}\"",
+            $this->alert->uf->value ?? 'todos os estados',
+            $this->alert->somente_abertas ? 'somente abertas' : null,
+        ])->filter()->implode(' · ');
     }
 }
