@@ -4,7 +4,7 @@ return [
 
     'base_url' => env('PNCP_BASE_URL', 'https://pncp.gov.br'),
 
-    'user_agent' => env('PNCP_USER_AGENT', 'radar-licitacoes/1.0'),
+    'user_agent' => env('PNCP_USER_AGENT', 'faro-de-editais/1.0'),
 
     'timeout' => (int) env('PNCP_TIMEOUT', 30),
 

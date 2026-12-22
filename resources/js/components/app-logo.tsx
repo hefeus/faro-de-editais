@@ -5,7 +5,7 @@ export default function AppLogo() {
         <span className="flex items-center gap-2">
             <AppLogoIcon className="size-8 text-primary" />
             <span className="text-lg font-semibold tracking-tight">
-                Radar<span className="text-primary">Licitações</span>
+                Faro <span className="text-primary">de Editais</span>
             </span>
         </span>
     );

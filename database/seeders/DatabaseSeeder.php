@@ -14,7 +14,7 @@ class DatabaseSeeder extends Seeder
     {
         $demo = User::factory()->create([
             'name' => 'Usuário Demo',
-            'email' => 'demo@radar-licitacoes.test',
+            'email' => 'demo@faro-de-editais.test',
         ]);
 
         $demo->alerts()->create(['palavra_chave' => 'pavimentação', 'somente_abertas' => true]);

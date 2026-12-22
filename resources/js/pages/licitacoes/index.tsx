@@ -98,7 +98,7 @@ export default function LicitacoesIndex({ licitacoes, filters, ufs }: Props) {
                 <div className="relative flex flex-wrap items-center justify-between gap-6">
                     <div>
                         <h1 className="text-3xl font-semibold tracking-tight">
-                            Radar de licitações
+                            Faro de Editais
                         </h1>
                         <p className="mt-2 max-w-xl text-white/75">
                             Explore pregões e concorrências publicados no PNCP,

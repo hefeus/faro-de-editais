@@ -23,7 +23,7 @@
                 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px;">
                     <tr>
                         <td bgcolor="{{ $teal }}" style="padding:20px 28px; border-radius:12px 12px 0 0; font-family:{!! $font !!}; font-size:18px; font-weight:bold; color:#ffffff;">
-                            Radar <span style="color:#99f6e4;">Licitações</span>
+                            Faro <span style="color:#99f6e4;">de Editais</span>
                         </td>
                     </tr>
 

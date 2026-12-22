@@ -1,4 +1,4 @@
-# Radar Licitações
+# Faro de Editais
 
 Painel de licitações públicas sincronizado com o [PNCP](https://pncp.gov.br) (Portal Nacional de Contratações Públicas).
 O usuário busca pregões e concorrências, salva oportunidades, consulta os documentos e itens do edital e recebe um resumo diário por e-mail com as novas licitações dos seus alertas.
@@ -46,7 +46,7 @@ Requisitos: PHP 8.3+, Composer, Node 22+ e Docker.
 ```bash
 docker compose up -d                 # PostgreSQL 18 (porta 54329) e Mailpit (8025)
 composer setup                       # dependências, .env, APP_KEY, migrations e build
-php artisan db:seed                  # usuário demo@radar-licitacoes.test / senha "password"
+php artisan db:seed                  # usuário demo@faro-de-editais.test / senha "password"
 php artisan pncp:sync                # importa ontem e hoje do PNCP (~3 min por causa do pacing)
 composer dev                         # servidor e Vite
 ```
@@ -66,7 +66,7 @@ Por padrão os e-mails vão para `storage/logs/laravel.log` (`MAIL_MAILER=log`).
 ## Testes
 
 ```bash
-./vendor/bin/pest                    # 94 testes rodando em PostgreSQL (banco radar_licitacoes_test)
+./vendor/bin/pest                    # 103 testes rodando em PostgreSQL (banco radar_licitacoes_test)
 ./vendor/bin/phpstan analyse         # nível 7
 ./vendor/bin/pint --test
 npm run check && npm run types:check
