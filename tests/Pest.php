@@ -29,10 +29,6 @@ pest()->extend(TestCase::class)
 |
 */
 
-expect()->extend('toBeOne', function () {
-    return $this->toBe(1);
-});
-
 /*
 |--------------------------------------------------------------------------
 | Functions
@@ -44,7 +40,10 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+/**
+ * @return array<string, mixed>
+ */
+function pncpFixture(string $name): array
 {
-    // ..
+    return json_decode((string) file_get_contents(__DIR__."/Fixtures/pncp/{$name}.json"), true, flags: JSON_THROW_ON_ERROR);
 }
