@@ -37,6 +37,42 @@ export function formatDateTime(value: string | null): string {
         : dateTime.format(new Date(value)).replace(', ', ' às ');
 }
 
+export function formatPrazo(value: string | null): string {
+    return value === null
+        ? '—'
+        : `${dateTime.format(new Date(value)).replace(', ', ' às ')} (Brasília)`;
+}
+
+export function formatPrazoRestante(
+    diasParaEncerramento: number | null,
+    aberta: boolean,
+): string | null {
+    if (!aberta || diasParaEncerramento === null) {
+        return null;
+    }
+
+    if (diasParaEncerramento <= 0) {
+        return 'Encerra hoje';
+    }
+
+    if (diasParaEncerramento === 1) {
+        return 'Encerra amanhã';
+    }
+
+    return `Encerra em ${diasParaEncerramento} dias`;
+}
+
+export function formatCnpj(value: string): string {
+    const digits = value.replace(/\D/g, '');
+
+    return digits.length === 14
+        ? digits.replace(
+              /^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,
+              '$1.$2.$3/$4-$5',
+          )
+        : value;
+}
+
 export function formatDate(value: string): string {
     return date.format(new Date(value));
 }

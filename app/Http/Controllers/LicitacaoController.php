@@ -8,6 +8,7 @@ use App\Http\Requests\ListLicitacoesRequest;
 use App\Http\Resources\LicitacaoResource;
 use App\Integrations\Pncp\Data\Documento;
 use App\Integrations\Pncp\Data\Item;
+use App\Integrations\Pncp\PncpClient;
 use App\Models\Licitacao;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -45,11 +46,19 @@ class LicitacaoController extends Controller
             'informacaoComplementar' => $licitacao->informacao_complementar,
             'detalhes' => Inertia::defer(function () use ($licitacao, $fetchDetalhes): array {
                 $detalhes = $fetchDetalhes($licitacao);
+                $itens = $detalhes->itens ?? [];
 
                 return [
                     'disponivel' => $detalhes !== null,
                     'documentos' => array_map(fn (Documento $documento): array => (array) $documento, $detalhes->documentos ?? []),
-                    'itens' => array_map(fn (Item $item): array => (array) $item, $detalhes->itens ?? []),
+                    'itens' => array_map(fn (Item $item): array => (array) $item, $itens),
+                    'itensNoLimite' => count($itens) >= PncpClient::maxItems(),
+                    'beneficiosMeEpp' => collect($itens)
+                        ->filter(fn (Item $item): bool => $item->temBeneficioMeEpp())
+                        ->map(fn (Item $item): ?string => $item->tipoBeneficioNome)
+                        ->unique()
+                        ->values()
+                        ->all(),
                 ];
             }),
         ]);

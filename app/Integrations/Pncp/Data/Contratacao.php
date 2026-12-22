@@ -32,6 +32,11 @@ final readonly class Contratacao
         public ?CarbonImmutable $aberturaEm,
         public ?CarbonImmutable $encerramentoEm,
         public ?CarbonImmutable $atualizadaNoPncpEm,
+        public ?string $processo,
+        public ?string $modoDisputaNome,
+        public ?string $amparoLegalNome,
+        public ?string $amparoLegalDescricao,
+        public ?string $instrumentoConvocatorioNome,
     ) {}
 
     /**
@@ -67,6 +72,11 @@ final readonly class Contratacao
             aberturaEm: self::optionalDate($payload, 'dataAberturaProposta'),
             encerramentoEm: self::optionalDate($payload, 'dataEncerramentoProposta'),
             atualizadaNoPncpEm: self::optionalDate($payload, 'dataAtualizacaoGlobal'),
+            processo: self::optionalString($payload, 'processo'),
+            modoDisputaNome: self::optionalString($payload, 'modoDisputaNome'),
+            amparoLegalNome: self::optionalString($payload, 'amparoLegal.nome'),
+            amparoLegalDescricao: self::optionalString($payload, 'amparoLegal.descricao'),
+            instrumentoConvocatorioNome: self::optionalString($payload, 'tipoInstrumentoConvocatorioNome'),
         );
     }
 
@@ -99,6 +109,11 @@ final readonly class Contratacao
             'abertura_em' => $this->aberturaEm,
             'encerramento_em' => $this->encerramentoEm,
             'atualizada_no_pncp_em' => $this->atualizadaNoPncpEm,
+            'processo' => $this->processo,
+            'modo_disputa_nome' => $this->modoDisputaNome,
+            'amparo_legal_nome' => $this->amparoLegalNome,
+            'amparo_legal_descricao' => $this->amparoLegalDescricao,
+            'instrumento_convocatorio_nome' => $this->instrumentoConvocatorioNome,
         ];
     }
 

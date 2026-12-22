@@ -39,6 +39,61 @@ it('imports every contratação of the window', function () {
         ->and($licitacao->modalidade_id)->toBe(6);
 });
 
+it('stores the edital details of each contratação', function () {
+    Http::fake([PUBLICACAO_URL => Http::response(pncpFixture('publicacoes'))]);
+
+    syncWindow();
+
+    $licitacao = Licitacao::where('numero_controle_pncp', '12261228000114-1-000072/2026')->sole();
+
+    expect($licitacao->processo)->toBe('014.008.070826')
+        ->and($licitacao->modo_disputa_nome)->toBe('Aberto-Fechado')
+        ->and($licitacao->amparo_legal_nome)->toBe('Lei 14.133/2021, Art. 28, I')
+        ->and($licitacao->amparo_legal_descricao)->toBe('pregão: modalidade de licitação obrigatória para aquisição de bens e serviços comuns')
+        ->and($licitacao->instrumento_convocatorio_nome)->toBe('Edital')
+        ->and(Licitacao::where('numero_controle_pncp', '12261228000114-1-000073/2026')->value('processo'))->toBe('001.002.210726');
+});
+
+it('stores null edital details when PNCP omits them', function () {
+    $payload = pncpFixture('publicacoes');
+    $payload['data'][0]['amparoLegal'] = null;
+    unset($payload['data'][0]['processo'], $payload['data'][0]['modoDisputaNome'], $payload['data'][0]['tipoInstrumentoConvocatorioNome']);
+    Http::fake([PUBLICACAO_URL => Http::response($payload)]);
+
+    syncWindow();
+
+    $licitacao = Licitacao::where('numero_controle_pncp', $payload['data'][0]['numeroControlePNCP'])->sole();
+
+    expect($licitacao->processo)->toBeNull()
+        ->and($licitacao->modo_disputa_nome)->toBeNull()
+        ->and($licitacao->amparo_legal_nome)->toBeNull()
+        ->and($licitacao->amparo_legal_descricao)->toBeNull()
+        ->and($licitacao->instrumento_convocatorio_nome)->toBeNull();
+});
+
+it('fills the edital details of a licitação synced before they existed', function () {
+    $payload = pncpFixture('publicacoes');
+    Licitacao::factory()->create([
+        'numero_controle_pncp' => $payload['data'][0]['numeroControlePNCP'],
+        'processo' => null,
+        'modo_disputa_nome' => null,
+        'amparo_legal_nome' => null,
+        'amparo_legal_descricao' => null,
+        'instrumento_convocatorio_nome' => null,
+    ]);
+    Http::fake([PUBLICACAO_URL => Http::response($payload)]);
+
+    syncWindow();
+
+    $licitacao = Licitacao::where('numero_controle_pncp', $payload['data'][0]['numeroControlePNCP'])->sole();
+
+    expect(Licitacao::count())->toBe(3)
+        ->and($licitacao->processo)->toBe('014.008.070826')
+        ->and($licitacao->modo_disputa_nome)->toBe('Aberto-Fechado')
+        ->and($licitacao->amparo_legal_nome)->toBe('Lei 14.133/2021, Art. 28, I')
+        ->and($licitacao->instrumento_convocatorio_nome)->toBe('Edital');
+});
+
 it('stores PNCP local times as UTC', function () {
     $payload = pncpFixture('publicacoes');
     $payload['data'][0]['dataPublicacaoPncp'] = '2026-12-18T10:00:00';

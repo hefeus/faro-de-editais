@@ -29,6 +29,11 @@ class PncpClient
 
     private ?float $lastRequestAt = null;
 
+    public static function maxItems(): int
+    {
+        return self::ITEMS_MAX_PAGES * config()->integer('pncp.page_size');
+    }
+
     /**
      * Batch mode spaces out requests and waits out rate limits. Use it only outside the request cycle.
      */
