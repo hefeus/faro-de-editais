@@ -117,6 +117,18 @@ it('renders the digest e-mail', function () {
     $mail->assertSeeInHtml(route('licitacoes.show', $licitacao));
 });
 
+it('renders the plain-text digest without HTML entities', function () {
+    $licitacao = Licitacao::factory()->create(['objeto' => 'Locação de trator & reboque', 'uf' => 'RN']);
+
+    $mail = new DailyAlertDigest($this->alert, Licitacao::query()->whereKey($licitacao->id)->get(), 1);
+
+    $mail->assertSeeInText('Palavra-chave "trator"');
+    $mail->assertSeeInText('Locação de trator & reboque');
+    $mail->assertSeeInText('palavra_chave=trator&uf=RN&periodo=7d');
+    $mail->assertDontSeeInText('&quot;');
+    $mail->assertDontSeeInText('&amp;');
+});
+
 it('runs from the scheduled command', function () {
     Mail::fake();
     Licitacao::factory()->create(['objeto' => 'Locação de trator', 'uf' => 'RN']);
