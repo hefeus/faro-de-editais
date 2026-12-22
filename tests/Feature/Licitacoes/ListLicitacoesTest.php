@@ -3,6 +3,7 @@
 use App\Enums\SyncRunStatus;
 use App\Models\Licitacao;
 use App\Models\SyncRun;
+use Carbon\CarbonImmutable;
 use Inertia\Testing\AssertableInertia as Assert;
 
 it('shows the licitações page to guests', function () {
@@ -16,6 +17,16 @@ it('shows the licitações page to guests', function () {
             ->where('filters.periodo', '7d')
             ->where('filters.ordenacao', 'recentes')
             ->has('ufs', 27));
+});
+
+it('sends the countdown of each card', function () {
+    $this->travelTo(CarbonImmutable::parse('2026-12-22 12:00:00', 'America/Sao_Paulo'));
+    Licitacao::factory()->create(['encerramento_em' => CarbonImmutable::parse('2026-12-27 15:00:00', 'America/Sao_Paulo')->utc()]);
+
+    $this->get('/')
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('licitacoes.data.0.dias_para_encerramento', 5)
+            ->where('licitacoes.data.0.aberta', true));
 });
 
 it('finds licitações by keyword ignoring accents and plural forms', function () {

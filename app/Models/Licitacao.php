@@ -41,6 +41,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  * @property CarbonImmutable|null $abertura_em
  * @property CarbonImmutable|null $encerramento_em
  * @property CarbonImmutable|null $atualizada_no_pncp_em
+ * @property string|null $processo
+ * @property string|null $modo_disputa_nome
+ * @property string|null $amparo_legal_nome
+ * @property string|null $amparo_legal_descricao
+ * @property string|null $instrumento_convocatorio_nome
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property bool|null $salva
@@ -51,7 +56,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
     'numero_controle_pncp', 'orgao_cnpj', 'orgao_nome', 'unidade_nome', 'ano_compra', 'sequencial_compra',
     'numero_compra', 'modalidade_id', 'modalidade_nome', 'situacao_id', 'situacao_nome', 'objeto',
     'informacao_complementar', 'valor_estimado', 'srp', 'uf', 'municipio', 'codigo_ibge', 'link_sistema_origem',
-    'publicada_em', 'abertura_em', 'encerramento_em', 'atualizada_no_pncp_em',
+    'publicada_em', 'abertura_em', 'encerramento_em', 'atualizada_no_pncp_em', 'processo', 'modo_disputa_nome',
+    'amparo_legal_nome', 'amparo_legal_descricao', 'instrumento_convocatorio_nome',
 ])]
 class Licitacao extends Model
 {
@@ -139,6 +145,34 @@ class Licitacao extends Model
         };
 
         $query->orderByDesc('id');
+    }
+
+    public function diasParaEncerramento(): ?int
+    {
+        if ($this->encerramento_em === null) {
+            return null;
+        }
+
+        $timezone = config()->string('pncp.timezone');
+        $hoje = now($timezone)->startOfDay();
+        $diaDoEncerramento = $this->encerramento_em->setTimezone($timezone)->startOfDay();
+
+        return (int) round($hoje->diffInDays($diaDoEncerramento, absolute: false));
+    }
+
+    public function linkSistemaOrigemSeguro(): ?string
+    {
+        $link = $this->link_sistema_origem;
+
+        if ($link === null) {
+            return null;
+        }
+
+        $scheme = mb_strtolower((string) parse_url($link, PHP_URL_SCHEME));
+        $hasHost = (string) parse_url($link, PHP_URL_HOST) !== '';
+        $isWebUrl = in_array($scheme, ['http', 'https'], true) && $hasHost;
+
+        return $isWebUrl ? $link : null;
     }
 
     public function pncpUrl(): string

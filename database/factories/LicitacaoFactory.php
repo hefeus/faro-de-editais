@@ -55,6 +55,11 @@ class LicitacaoFactory extends Factory
             'abertura_em' => $publicadaEm->addDay(),
             'encerramento_em' => $publicadaEm->addDays(10),
             'atualizada_no_pncp_em' => $publicadaEm,
+            'processo' => fake()->numerify('###.###.######'),
+            'modo_disputa_nome' => 'Aberto-Fechado',
+            'amparo_legal_nome' => 'Lei 14.133/2021, Art. 28, I',
+            'amparo_legal_descricao' => 'pregão: modalidade de licitação obrigatória para aquisição de bens e serviços comuns',
+            'instrumento_convocatorio_nome' => 'Edital',
         ];
     }
 

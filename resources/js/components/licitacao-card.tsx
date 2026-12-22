@@ -1,9 +1,10 @@
 import { Link } from '@inertiajs/react';
 import { Clock, ExternalLink, Landmark, MapPin } from 'lucide-react';
 import { BookmarkButton } from '@/components/bookmark-button';
+import { PrazoRestanteBadge } from '@/components/prazo-restante-badge';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { formatCurrency, formatDate, formatDateTime } from '@/lib/format';
+import { formatCurrency, formatDate, formatPrazo } from '@/lib/format';
 import { show } from '@/routes/licitacoes';
 import type { Licitacao } from '@/types';
 
@@ -15,6 +16,7 @@ export function LicitacaoCard({ licitacao }: { licitacao: Licitacao }) {
                     <Badge variant={licitacao.aberta ? 'default' : 'secondary'}>
                         {licitacao.aberta ? 'Aberta' : 'Encerrada'}
                     </Badge>
+                    <PrazoRestanteBadge licitacao={licitacao} />
                     <Badge variant="outline">{licitacao.modalidade_nome}</Badge>
                     {licitacao.srp && (
                         <Badge variant="outline">Registro de preços</Badge>
@@ -58,11 +60,11 @@ export function LicitacaoCard({ licitacao }: { licitacao: Licitacao }) {
                     </div>
                     <div>
                         <p className="text-xs text-muted-foreground">
-                            Encerramento
+                            Término do recebimento de propostas
                         </p>
                         <p className="flex items-center gap-1.5 font-semibold">
                             <Clock className="size-4" />
-                            {formatDateTime(licitacao.encerramento_em)}
+                            {formatPrazo(licitacao.encerramento_em)}
                         </p>
                     </div>
                 </div>

@@ -17,7 +17,7 @@ final readonly class FetchCompraDetalhes
      */
     public function __invoke(Licitacao $licitacao): ?CompraDetalhes
     {
-        $key = "pncp:compra:{$licitacao->numero_controle_pncp}";
+        $key = "pncp:compra:v2:{$licitacao->numero_controle_pncp}";
 
         try {
             return Cache::remember($key, config()->integer('pncp.details_cache_ttl'), fn (): CompraDetalhes => new CompraDetalhes(
