@@ -1,8 +1,10 @@
+import { Link } from '@inertiajs/react';
 import { Clock, ExternalLink, Landmark, MapPin } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { formatCurrency, formatDate, formatDateTime } from '@/lib/format';
+import { show } from '@/routes/licitacoes';
 import type { Licitacao } from '@/types';
 
 type Props = {
@@ -29,9 +31,12 @@ export function LicitacaoCard({ licitacao, action }: Props) {
                 {action}
             </div>
 
-            <h2 className="mt-3 line-clamp-2 text-lg font-semibold">
+            <Link
+                href={show(licitacao.id)}
+                className="mt-3 line-clamp-2 block text-lg font-semibold hover:text-primary"
+            >
                 {licitacao.objeto}
-            </h2>
+            </Link>
 
             <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1.5">
@@ -67,6 +72,9 @@ export function LicitacaoCard({ licitacao, action }: Props) {
                     </div>
                 </div>
                 <div className="flex gap-2">
+                    <Button variant="outline" asChild>
+                        <Link href={show(licitacao.id)}>Ver detalhes</Link>
+                    </Button>
                     <Button variant="outline" asChild>
                         <a
                             href={licitacao.pncp_url}

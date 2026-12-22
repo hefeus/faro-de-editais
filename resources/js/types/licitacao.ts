@@ -50,3 +50,24 @@ export type ListFilters = LicitacaoFilters & {
     periodo: Periodo;
     ordenacao: Ordenacao;
 };
+
+export type Documento = {
+    titulo: string;
+    tipo: string;
+    url: string;
+};
+
+export type Item = {
+    numero: number;
+    descricao: string;
+    quantidade: number;
+    unidadeMedida: string;
+    valorUnitarioEstimado: number | null;
+    valorTotal: number | null;
+};
+
+export type CompraDetalhes = {
+    disponivel: boolean;
+    documentos: Documento[];
+    itens: Item[];
+};

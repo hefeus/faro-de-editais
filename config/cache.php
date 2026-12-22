@@ -1,5 +1,8 @@
 <?php
 
+use App\Integrations\Pncp\Data\CompraDetalhes;
+use App\Integrations\Pncp\Data\Documento;
+use App\Integrations\Pncp\Data\Item;
 use Illuminate\Support\Str;
 
 return [
@@ -131,6 +134,10 @@ return [
     |
     */
 
-    'serializable_classes' => false,
+    'serializable_classes' => [
+        CompraDetalhes::class,
+        Documento::class,
+        Item::class,
+    ],
 
 ];

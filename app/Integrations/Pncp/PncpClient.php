@@ -19,11 +19,27 @@ class PncpClient
 {
     private const int ITEMS_MAX_PAGES = 10;
 
-    private const int MAX_ATTEMPTS = 5;
+    private const int BATCH_MAX_ATTEMPTS = 5;
+
+    private const int INTERACTIVE_MAX_ATTEMPTS = 2;
 
     private const int RATE_LIMIT_BACKOFF_MS = 20_000;
 
+    private bool $batch = false;
+
     private ?float $lastRequestAt = null;
+
+    /**
+     * Batch mode spaces out requests and waits out rate limits. Use it only outside the request cycle.
+     */
+    public function forBatch(): self
+    {
+        $client = clone $this;
+        $client->batch = true;
+        $client->lastRequestAt = null;
+
+        return $client;
+    }
 
     /**
      * @throws ConnectionException
@@ -119,7 +135,9 @@ class PncpClient
 
     private function request(): PendingRequest
     {
-        $this->waitForRequestSlot();
+        if ($this->batch) {
+            $this->waitForRequestSlot();
+        }
 
         return Http::baseUrl(config()->string('pncp.base_url'))
             ->acceptJson()
@@ -127,7 +145,7 @@ class PncpClient
             ->connectTimeout(10)
             ->timeout(config()->integer('pncp.timeout'))
             ->retry(
-                self::MAX_ATTEMPTS,
+                $this->batch ? self::BATCH_MAX_ATTEMPTS : self::INTERACTIVE_MAX_ATTEMPTS,
                 fn (int $attempt, Throwable $exception): int => $this->backoffMilliseconds($attempt, $exception),
                 fn (Throwable $exception): bool => $this->isTransient($exception),
             )
@@ -171,6 +189,6 @@ class PncpClient
 
         $response = $exception->response;
 
-        return $response->serverError() || $response->tooManyRequests();
+        return $response->serverError() || ($this->batch && $response->tooManyRequests());
     }
 }

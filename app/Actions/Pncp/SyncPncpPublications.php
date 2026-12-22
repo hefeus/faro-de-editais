@@ -14,7 +14,12 @@ final class SyncPncpPublications
 {
     private const array IMMUTABLE_COLUMNS = ['numero_controle_pncp'];
 
-    public function __construct(private readonly PncpClient $pncp) {}
+    private readonly PncpClient $pncp;
+
+    public function __construct(PncpClient $pncp)
+    {
+        $this->pncp = $pncp->forBatch();
+    }
 
     public function __invoke(CarbonImmutable $from, CarbonImmutable $to): SyncRun
     {
