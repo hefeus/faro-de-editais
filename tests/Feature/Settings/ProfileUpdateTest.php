@@ -116,7 +116,7 @@ class ProfileUpdateTest extends TestCase
 
         $response
             ->assertSessionHasNoErrors()
-            ->assertRedirect(route('home'));
+            ->assertRedirect(route('licitacoes.index'));
 
         $this->assertGuest();
         $this->assertNull($user->fresh());

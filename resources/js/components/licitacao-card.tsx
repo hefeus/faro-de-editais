@@ -1,0 +1,84 @@
+import { Clock, ExternalLink, Landmark, MapPin } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { formatCurrency, formatDate, formatDateTime } from '@/lib/format';
+import type { Licitacao } from '@/types';
+
+type Props = {
+    licitacao: Licitacao;
+    action?: ReactNode;
+};
+
+export function LicitacaoCard({ licitacao, action }: Props) {
+    return (
+        <article className="rounded-xl border bg-card p-5 shadow-xs transition-shadow hover:shadow-sm">
+            <div className="flex items-start justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant={licitacao.aberta ? 'default' : 'secondary'}>
+                        {licitacao.aberta ? 'Aberta' : 'Encerrada'}
+                    </Badge>
+                    <Badge variant="outline">{licitacao.modalidade_nome}</Badge>
+                    {licitacao.srp && (
+                        <Badge variant="outline">Registro de preços</Badge>
+                    )}
+                    <span className="text-xs text-muted-foreground">
+                        Publicada em {formatDate(licitacao.publicada_em)}
+                    </span>
+                </div>
+                {action}
+            </div>
+
+            <h2 className="mt-3 line-clamp-2 text-lg font-semibold">
+                {licitacao.objeto}
+            </h2>
+
+            <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm text-muted-foreground">
+                <span className="flex items-center gap-1.5">
+                    <Landmark className="size-4" />
+                    {licitacao.orgao_nome}
+                </span>
+                <span className="flex items-center gap-1.5">
+                    <MapPin className="size-4" />
+                    {licitacao.municipio
+                        ? `${licitacao.municipio} / ${licitacao.uf}`
+                        : licitacao.uf}
+                </span>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-end justify-between gap-4 border-t pt-4">
+                <div className="flex flex-wrap gap-8">
+                    <div>
+                        <p className="text-xs text-muted-foreground">
+                            Valor estimado
+                        </p>
+                        <p className="font-semibold">
+                            {formatCurrency(licitacao.valor_estimado)}
+                        </p>
+                    </div>
+                    <div>
+                        <p className="text-xs text-muted-foreground">
+                            Encerramento
+                        </p>
+                        <p className="flex items-center gap-1.5 font-semibold">
+                            <Clock className="size-4" />
+                            {formatDateTime(licitacao.encerramento_em)}
+                        </p>
+                    </div>
+                </div>
+                <div className="flex gap-2">
+                    <Button variant="outline" asChild>
+                        <a
+                            href={licitacao.pncp_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Ver no PNCP
+                            <ExternalLink className="size-4" />
+                        </a>
+                    </Button>
+                </div>
+            </div>
+        </article>
+    );
+}

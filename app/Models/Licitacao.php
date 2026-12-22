@@ -2,11 +2,16 @@
 
 namespace App\Models;
 
+use App\Data\LicitacaoFilters;
+use App\Enums\Ordenacao;
 use Carbon\CarbonImmutable;
+use Carbon\CarbonInterface;
 use Database\Factories\LicitacaoFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -50,6 +55,68 @@ class Licitacao extends Model
 {
     /** @use HasFactory<LicitacaoFactory> */
     use HasFactory;
+
+    public function isAberta(): bool
+    {
+        return $this->encerramento_em?->isFuture() ?? false;
+    }
+
+    /**
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function matching(Builder $query, LicitacaoFilters $filters): void
+    {
+        $query
+            ->when($filters->palavraChave, fn (Builder $query, string $termo) => $query->search($termo))
+            ->when($filters->uf, fn (Builder $query, $uf) => $query->where('uf', $uf->value))
+            ->when($filters->somenteAbertas, fn (Builder $query) => $query->abertas());
+    }
+
+    /**
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function search(Builder $query, string $termo): void
+    {
+        $query->whereRaw(
+            "search_vector @@ websearch_to_tsquery('portuguese', immutable_unaccent(?))",
+            [$termo],
+        );
+    }
+
+    /**
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function abertas(Builder $query): void
+    {
+        $query->where('encerramento_em', '>', now());
+    }
+
+    /**
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function publicadasDesde(Builder $query, CarbonInterface $inicio): void
+    {
+        $query->where('publicada_em', '>=', $inicio);
+    }
+
+    /**
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function ordenadasPor(Builder $query, Ordenacao $ordenacao): void
+    {
+        match ($ordenacao) {
+            Ordenacao::Recentes => $query->orderByDesc('publicada_em'),
+            Ordenacao::Encerramento => $query->orderByRaw('encerramento_em ASC NULLS LAST'),
+            Ordenacao::MaiorValor => $query->orderByRaw('valor_estimado DESC NULLS LAST'),
+        };
+
+        $query->orderByDesc('id');
+    }
 
     public function pncpUrl(): string
     {

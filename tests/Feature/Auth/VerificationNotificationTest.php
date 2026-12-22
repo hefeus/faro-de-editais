@@ -28,7 +28,7 @@ class VerificationNotificationTest extends TestCase
 
         $this->actingAs($user)
             ->post(route('verification.send'))
-            ->assertRedirect(route('home'));
+            ->assertRedirect(route('licitacoes.index'));
 
         Notification::assertSentTo($user, VerifyEmail::class);
     }
@@ -41,7 +41,7 @@ class VerificationNotificationTest extends TestCase
 
         $this->actingAs($user)
             ->post(route('verification.send'))
-            ->assertRedirect(route('dashboard', absolute: false));
+            ->assertRedirect(route('licitacoes.index', absolute: false));
 
         Notification::assertNothingSent();
     }
