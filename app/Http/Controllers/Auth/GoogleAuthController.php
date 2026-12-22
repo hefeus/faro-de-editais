@@ -26,13 +26,13 @@ final class GoogleAuthController extends Controller
         } catch (Throwable $exception) {
             report($exception);
 
-            return $this->failed('Não foi possível entrar com o Google. Tente novamente.');
+            return $this->failed(__('Unable to sign in with Google. Please try again.'));
         }
 
         $user = $authenticate($identity);
 
         if ($user === null) {
-            return $this->failed('Seu e-mail do Google não está verificado. Entre com e-mail e senha.');
+            return $this->failed(__('Your Google email address is not verified. Log in with email and password.'));
         }
 
         if ($user->hasEnabledTwoFactorAuthentication()) {

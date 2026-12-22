@@ -20,6 +20,7 @@ import {
 import { UserMenuContent } from '@/components/user-menu-content';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { useInitials } from '@/hooks/use-initials';
+import { useTranslations } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { login, register } from '@/routes';
 import { index as alertasIndex } from '@/routes/alertas';
@@ -32,13 +33,14 @@ type Props = {
 };
 
 const navItems: NavItem[] = [
-    { title: 'Licitações', href: licitacoesIndex(), icon: Search },
-    { title: 'Salvas', href: salvasIndex(), icon: Bookmark },
-    { title: 'Meus alertas', href: alertasIndex(), icon: Bell },
+    { title: 'Tenders', href: licitacoesIndex(), icon: Search },
+    { title: 'Saved', href: salvasIndex(), icon: Bookmark },
+    { title: 'My alerts', href: alertasIndex(), icon: Bell },
 ];
 
 export function AppHeader({ breadcrumbs = [] }: Props) {
     const { auth } = usePage().props;
+    const { __ } = useTranslations();
     const getInitials = useInitials();
     const { isCurrentUrl } = useCurrentUrl();
 
@@ -52,14 +54,14 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                                 variant="ghost"
                                 size="icon"
                                 className="lg:hidden"
-                                aria-label="Abrir menu"
+                                aria-label={__('Open menu')}
                             >
                                 <Menu className="size-5" />
                             </Button>
                         </SheetTrigger>
                         <SheetContent side="left" className="w-64">
                             <SheetHeader>
-                                <SheetTitle>Menu</SheetTitle>
+                                <SheetTitle>{__('Menu')}</SheetTitle>
                             </SheetHeader>
                             <nav className="flex flex-col gap-4 px-4 text-sm">
                                 {navItems.map((item) => (
@@ -71,7 +73,7 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                                         {item.icon && (
                                             <item.icon className="size-4" />
                                         )}
-                                        {item.title}
+                                        {__(item.title)}
                                     </Link>
                                 ))}
                             </nav>
@@ -101,7 +103,7 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                                     {item.icon && (
                                         <item.icon className="size-4" />
                                     )}
-                                    {item.title}
+                                    {__(item.title)}
                                 </Link>
                             );
                         })}
@@ -116,7 +118,7 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                                     <Button
                                         variant="ghost"
                                         className="size-10 rounded-full p-1"
-                                        aria-label="Menu do usuário"
+                                        aria-label={__('User menu')}
                                     >
                                         <Avatar className="size-8 overflow-hidden rounded-full">
                                             <AvatarImage
@@ -139,10 +141,12 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                         ) : (
                             <div className="flex items-center gap-2">
                                 <Button variant="ghost" asChild>
-                                    <Link href={login()}>Entrar</Link>
+                                    <Link href={login()}>{__('Log in')}</Link>
                                 </Button>
                                 <Button asChild>
-                                    <Link href={register()}>Criar conta</Link>
+                                    <Link href={register()}>
+                                        {__('Sign up')}
+                                    </Link>
                                 </Button>
                             </div>
                         )}

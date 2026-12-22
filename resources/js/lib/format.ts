@@ -1,17 +1,10 @@
+import type { Translator } from '@/lib/i18n';
+
 const TIMEZONE = 'America/Sao_Paulo';
 
 const currency = new Intl.NumberFormat('pt-BR', {
     style: 'currency',
     currency: 'BRL',
-});
-
-const dateTime = new Intl.DateTimeFormat('pt-BR', {
-    timeZone: TIMEZONE,
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
 });
 
 const date = new Intl.DateTimeFormat('pt-BR', {
@@ -27,39 +20,54 @@ const time = new Intl.DateTimeFormat('pt-BR', {
     minute: '2-digit',
 });
 
-export function formatCurrency(value: number | null): string {
-    return value === null ? 'Não informado' : currency.format(value);
+export function formatCurrency(value: number | null, __: Translator): string {
+    return value === null ? __('Not informed') : currency.format(value);
 }
 
-export function formatDateTime(value: string | null): string {
-    return value === null
-        ? 'Não informado'
-        : dateTime.format(new Date(value)).replace(', ', ' às ');
+export function formatDateTime(value: string | null, __: Translator): string {
+    if (value === null) {
+        return __('Not informed');
+    }
+
+    const moment = new Date(value);
+
+    return __(':date at :time', {
+        date: date.format(moment),
+        time: time.format(moment),
+    });
 }
 
-export function formatPrazo(value: string | null): string {
-    return value === null
-        ? '—'
-        : `${dateTime.format(new Date(value)).replace(', ', ' às ')} (Brasília)`;
+export function formatPrazo(value: string | null, __: Translator): string {
+    if (value === null) {
+        return '—';
+    }
+
+    const moment = new Date(value);
+
+    return __(':date at :time (Brasília)', {
+        date: date.format(moment),
+        time: time.format(moment),
+    });
 }
 
 export function formatPrazoRestante(
     diasParaEncerramento: number | null,
     aberta: boolean,
+    __: Translator,
 ): string | null {
     if (!aberta || diasParaEncerramento === null) {
         return null;
     }
 
     if (diasParaEncerramento <= 0) {
-        return 'Encerra hoje';
+        return __('Closes today');
     }
 
     if (diasParaEncerramento === 1) {
-        return 'Encerra amanhã';
+        return __('Closes tomorrow');
     }
 
-    return `Encerra em ${diasParaEncerramento} dias`;
+    return __('Closes in :count days', { count: diasParaEncerramento });
 }
 
 export function formatCnpj(value: string): string {

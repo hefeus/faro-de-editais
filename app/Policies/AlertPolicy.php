@@ -12,7 +12,7 @@ class AlertPolicy
     {
         return $user->alerts()->count() < Alert::MAX_PER_USER
             ? Response::allow()
-            : Response::deny('Você atingiu o limite de '.Alert::MAX_PER_USER.' alertas.');
+            : Response::deny(__('You have reached the limit of :max alerts.', ['max' => Alert::MAX_PER_USER]));
     }
 
     public function update(User $user, Alert $alert): bool

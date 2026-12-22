@@ -1,5 +1,6 @@
 import { AlertCircleIcon } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { useTranslations } from '@/lib/i18n';
 
 export default function AlertError({
     errors,
@@ -8,14 +9,16 @@ export default function AlertError({
     errors: string[];
     title?: string;
 }) {
+    const { __ } = useTranslations();
+
     return (
         <Alert variant="destructive">
             <AlertCircleIcon />
-            <AlertTitle>{title || 'Something went wrong.'}</AlertTitle>
+            <AlertTitle>{title || __('Something went wrong.')}</AlertTitle>
             <AlertDescription>
                 <ul className="list-inside list-disc text-sm">
                     {Array.from(new Set(errors)).map((error, index) => (
-                        <li key={index}>{error}</li>
+                        <li key={index}>{__(error)}</li>
                     ))}
                 </ul>
             </AlertDescription>

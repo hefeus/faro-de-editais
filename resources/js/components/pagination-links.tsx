@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import { useTranslations } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import type { PaginationLink } from '@/types';
 
@@ -15,13 +16,15 @@ function label(raw: string): string {
 }
 
 export function PaginationLinks({ links }: { links: PaginationLink[] }) {
+    const { __ } = useTranslations();
+
     if (links.length <= 3) {
         return null;
     }
 
     return (
         <nav
-            aria-label="Paginação"
+            aria-label={__('Pagination')}
             className="flex flex-wrap items-center justify-center gap-1"
         >
             {links.map((link, index) =>

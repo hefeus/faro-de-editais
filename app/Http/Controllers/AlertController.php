@@ -35,7 +35,7 @@ class AlertController extends Controller
 
         $request->user()->alerts()->create($request->validated());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Alerta criado. O próximo resumo chega às 7h.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Alert created. The next digest arrives at 7 a.m.')]);
 
         return back();
     }
@@ -46,7 +46,7 @@ class AlertController extends Controller
 
         $alert->update($request->validated());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Alerta atualizado.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Alert updated.')]);
 
         return back();
     }
@@ -57,7 +57,7 @@ class AlertController extends Controller
 
         $alert->delete();
 
-        Inertia::flash('toast', ['type' => 'info', 'message' => 'Alerta excluído.']);
+        Inertia::flash('toast', ['type' => 'info', 'message' => __('Alert deleted.')]);
 
         return back();
     }

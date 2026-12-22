@@ -3,6 +3,7 @@ import { Bookmark } from 'lucide-react';
 import { LicitacaoCard } from '@/components/licitacao-card';
 import { PaginationLinks } from '@/components/pagination-links';
 import { Button } from '@/components/ui/button';
+import { useTranslations } from '@/lib/i18n';
 import { index as licitacoesIndex } from '@/routes/licitacoes';
 import type { Licitacao, Paginated } from '@/types';
 
@@ -11,28 +12,30 @@ export default function SalvasIndex({
 }: {
     licitacoes: Paginated<Licitacao>;
 }) {
+    const { __ } = useTranslations();
+
     return (
         <>
-            <Head title="Licitações salvas" />
+            <Head title={__('Saved tenders')} />
 
             <div>
                 <h1 className="flex items-center gap-2 text-2xl font-semibold">
                     <Bookmark className="size-6 text-primary" />
-                    Licitações salvas
+                    {__('Saved tenders')}
                 </h1>
                 <p className="mt-1 text-muted-foreground">
-                    As oportunidades que você marcou para acompanhar.
+                    {__('The opportunities you marked to follow.')}
                 </p>
             </div>
 
             {licitacoes.data.length === 0 ? (
                 <div className="rounded-xl border border-dashed p-12 text-center">
                     <p className="text-muted-foreground">
-                        Você ainda não salvou nenhuma licitação.
+                        {__('You have not saved any tender yet.')}
                     </p>
                     <Button className="mt-4" asChild>
                         <Link href={licitacoesIndex()}>
-                            Explorar licitações
+                            {__('Explore tenders')}
                         </Link>
                     </Button>
                 </div>
