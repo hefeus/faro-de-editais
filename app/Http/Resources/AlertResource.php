@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Http\Resources;
+
+use App\Models\Alert;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/**
+ * @mixin Alert
+ */
+class AlertResource extends JsonResource
+{
+    /**
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->id,
+            'palavra_chave' => $this->palavra_chave,
+            'uf' => $this->uf?->value,
+            'somente_abertas' => $this->somente_abertas,
+            'ativo' => $this->ativo,
+            'entregas' => (int) ($this->licitacoes_entregues_count ?? 0),
+            'last_sent_at' => $this->last_sent_at?->toIso8601String(),
+            'created_at' => $this->created_at->toIso8601String(),
+        ];
+    }
+}

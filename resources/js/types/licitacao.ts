@@ -71,3 +71,14 @@ export type CompraDetalhes = {
     documentos: Documento[];
     itens: Item[];
 };
+
+export type Alert = {
+    id: number;
+    palavra_chave: string | null;
+    uf: string | null;
+    somente_abertas: boolean;
+    ativo: boolean;
+    entregas: number;
+    last_sent_at: string | null;
+    created_at: string;
+};

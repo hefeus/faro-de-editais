@@ -1,12 +1,14 @@
 import { Head, router } from '@inertiajs/react';
 import {
     ArrowDownWideNarrow,
+    BellPlus,
     CalendarDays,
     Search,
     SlidersHorizontal,
 } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useState } from 'react';
+import { CreateAlertDialog } from '@/components/create-alert-dialog';
 import { LicitacaoCard } from '@/components/licitacao-card';
 import { PaginationLinks } from '@/components/pagination-links';
 import { UfSelect } from '@/components/uf-select';
@@ -103,6 +105,20 @@ export default function LicitacoesIndex({ licitacoes, filters, ufs }: Props) {
                             salve oportunidades e receba alertas diários.
                         </p>
                     </div>
+                    <CreateAlertDialog
+                        key={JSON.stringify(filters)}
+                        ufs={ufs}
+                        initial={filters}
+                        trigger={
+                            <Button
+                                size="lg"
+                                className="bg-[oklch(0.7_0.12_178)] text-white hover:bg-[oklch(0.65_0.12_178)]"
+                            >
+                                <BellPlus className="size-4" />
+                                Criar alerta
+                            </Button>
+                        }
+                    />
                 </div>
             </section>
 
