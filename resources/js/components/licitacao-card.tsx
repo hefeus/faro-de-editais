@@ -37,7 +37,7 @@ export function LicitacaoCard({ licitacao }: { licitacao: Licitacao }) {
 
             <Link
                 href={show(licitacao.id)}
-                className="mt-3 line-clamp-2 block text-lg font-semibold hover:text-primary"
+                className="mt-3 line-clamp-2 text-lg font-semibold hover:text-primary"
             >
                 {licitacao.objeto}
             </Link>
