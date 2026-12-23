@@ -27,7 +27,9 @@ final readonly class SendDailyAlertDigests
 
         Alert::query()
             ->where('ativo', true)
-            ->whereHas('user', fn (Builder $query) => $query->whereNotNull('email_verified_at'))
+            ->whereHas('user', fn (Builder $query) => $query
+                ->whereNotNull('email_verified_at')
+                ->whereNull('suspended_at'))
             ->with('user')
             ->chunkById(100, function (Collection $alerts) use (&$queued): void {
                 foreach ($alerts as $alert) {

@@ -95,6 +95,15 @@ it('skips paused alerts and unverified users', function () {
     expect(sendDigests())->toBe(0);
 });
 
+it('skips suspended users', function () {
+    Mail::fake();
+    $this->alert->user->forceFill(['suspended_at' => now()])->save();
+    Licitacao::factory()->create(['objeto' => 'Locação de trator', 'uf' => 'RN']);
+
+    expect(sendDigests())->toBe(0);
+    Mail::assertNothingQueued();
+});
+
 it('limits the e-mail to the most recent licitações but records all', function () {
     Mail::fake();
     Licitacao::factory()->count(SendDailyAlertDigests::MAX_ITEMS_IN_EMAIL + 5)->create(['objeto' => 'Locação de trator', 'uf' => 'RN']);

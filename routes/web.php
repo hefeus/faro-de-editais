@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin;
 use App\Http\Controllers\AlertController;
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\LicitacaoController;
@@ -23,6 +24,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('alertas', [AlertController::class, 'store'])->name('alertas.store');
     Route::put('alertas/{alert}', [AlertController::class, 'update'])->name('alertas.update');
     Route::delete('alertas/{alert}', [AlertController::class, 'destroy'])->name('alertas.destroy');
+});
+
+Route::middleware(['auth', 'can:access-admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', Admin\DashboardController::class)->name('dashboard');
+    Route::get('usuarios', [Admin\UserController::class, 'index'])->name('users.index');
+    Route::post('usuarios/{user}/suspensao', [Admin\UserSuspensionController::class, 'store'])->name('users.suspend');
+    Route::delete('usuarios/{user}/suspensao', [Admin\UserSuspensionController::class, 'destroy'])->name('users.unsuspend');
 });
 
 Route::middleware(['guest', 'throttle:10,1'])->prefix('auth/google')->name('google.')->group(function () {
