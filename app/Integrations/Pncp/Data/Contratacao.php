@@ -37,6 +37,7 @@ final readonly class Contratacao
         public ?string $amparoLegalNome,
         public ?string $amparoLegalDescricao,
         public ?string $instrumentoConvocatorioNome,
+        public ?string $plataformaNome,
     ) {}
 
     /**
@@ -77,6 +78,7 @@ final readonly class Contratacao
             amparoLegalNome: self::optionalString($payload, 'amparoLegal.nome'),
             amparoLegalDescricao: self::optionalString($payload, 'amparoLegal.descricao'),
             instrumentoConvocatorioNome: self::optionalString($payload, 'tipoInstrumentoConvocatorioNome'),
+            plataformaNome: self::optionalString($payload, 'usuarioNome'),
         );
     }
 
@@ -114,6 +116,7 @@ final readonly class Contratacao
             'amparo_legal_nome' => $this->amparoLegalNome,
             'amparo_legal_descricao' => $this->amparoLegalDescricao,
             'instrumento_convocatorio_nome' => $this->instrumentoConvocatorioNome,
+            'plataforma_nome' => $this->plataformaNome,
         ];
     }
 

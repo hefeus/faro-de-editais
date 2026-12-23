@@ -58,6 +58,7 @@ it('exposes the edital data of the licitação', function () {
         'amparo_legal_descricao' => 'pregão: modalidade de licitação obrigatória',
         'instrumento_convocatorio_nome' => 'Edital',
         'link_sistema_origem' => 'https://bnccompras.com/Process/ProcessView?param1=[gkz]abc=',
+        'plataforma_nome' => 'BNC',
     ]);
 
     $this->get(route('licitacoes.show', $this->licitacao))
@@ -70,7 +71,8 @@ it('exposes the edital data of the licitação', function () {
             ->where('licitacao.amparo_legal_nome', 'Lei 14.133/2021, Art. 28, I')
             ->where('licitacao.amparo_legal_descricao', 'pregão: modalidade de licitação obrigatória')
             ->where('licitacao.instrumento_convocatorio_nome', 'Edital')
-            ->where('licitacao.link_sistema_origem', 'https://bnccompras.com/Process/ProcessView?param1=[gkz]abc='));
+            ->where('licitacao.link_sistema_origem', 'https://bnccompras.com/Process/ProcessView?param1=[gkz]abc=')
+            ->where('licitacao.plataforma_nome', 'BNC'));
 });
 
 it('exposes null for edital data that PNCP did not send or the sync did not store', function () {
@@ -82,6 +84,7 @@ it('exposes null for edital data that PNCP did not send or the sync did not stor
         'amparo_legal_descricao' => null,
         'instrumento_convocatorio_nome' => null,
         'link_sistema_origem' => null,
+        'plataforma_nome' => null,
         'encerramento_em' => null,
     ]);
 
@@ -94,6 +97,7 @@ it('exposes null for edital data that PNCP did not send or the sync did not stor
             ->where('licitacao.amparo_legal_descricao', null)
             ->where('licitacao.instrumento_convocatorio_nome', null)
             ->where('licitacao.link_sistema_origem', null)
+            ->where('licitacao.plataforma_nome', null)
             ->where('licitacao.encerramento_em', null)
             ->where('licitacao.dias_para_encerramento', null));
 });

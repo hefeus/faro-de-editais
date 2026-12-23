@@ -51,13 +51,14 @@ it('stores the edital details of each contratação', function () {
         ->and($licitacao->amparo_legal_nome)->toBe('Lei 14.133/2021, Art. 28, I')
         ->and($licitacao->amparo_legal_descricao)->toBe('pregão: modalidade de licitação obrigatória para aquisição de bens e serviços comuns')
         ->and($licitacao->instrumento_convocatorio_nome)->toBe('Edital')
+        ->and($licitacao->plataforma_nome)->toBe('BNC')
         ->and(Licitacao::where('numero_controle_pncp', '12261228000114-1-000073/2026')->value('processo'))->toBe('001.002.210726');
 });
 
 it('stores null edital details when PNCP omits them', function () {
     $payload = pncpFixture('publicacoes');
     $payload['data'][0]['amparoLegal'] = null;
-    unset($payload['data'][0]['processo'], $payload['data'][0]['modoDisputaNome'], $payload['data'][0]['tipoInstrumentoConvocatorioNome']);
+    unset($payload['data'][0]['processo'], $payload['data'][0]['modoDisputaNome'], $payload['data'][0]['tipoInstrumentoConvocatorioNome'], $payload['data'][0]['usuarioNome']);
     Http::fake([PUBLICACAO_URL => Http::response($payload)]);
 
     syncWindow();
@@ -68,7 +69,8 @@ it('stores null edital details when PNCP omits them', function () {
         ->and($licitacao->modo_disputa_nome)->toBeNull()
         ->and($licitacao->amparo_legal_nome)->toBeNull()
         ->and($licitacao->amparo_legal_descricao)->toBeNull()
-        ->and($licitacao->instrumento_convocatorio_nome)->toBeNull();
+        ->and($licitacao->instrumento_convocatorio_nome)->toBeNull()
+        ->and($licitacao->plataforma_nome)->toBeNull();
 });
 
 it('fills the edital details of a licitação synced before they existed', function () {

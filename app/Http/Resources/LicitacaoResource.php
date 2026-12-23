@@ -43,6 +43,7 @@ class LicitacaoResource extends JsonResource
             'aberta' => $this->isAberta(),
             'pncp_url' => $this->pncpUrl(),
             'link_sistema_origem' => $this->linkSistemaOrigemSeguro(),
+            'plataforma_nome' => $this->plataforma_nome,
             'salva' => (bool) ($this->salva ?? false),
         ];
     }

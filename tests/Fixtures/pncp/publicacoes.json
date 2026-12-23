@@ -49,6 +49,7 @@
                 "ufSigla": "AL"
             },
             "unidadeSubRogada": null,
+            "usuarioNome": "BNC",
             "valorTotalEstimado": 415599.96,
             "valorTotalHomologado": null
         },
@@ -101,6 +102,7 @@
                 "ufSigla": "AL"
             },
             "unidadeSubRogada": null,
+            "usuarioNome": "BNC",
             "valorTotalEstimado": 2526098.4,
             "valorTotalHomologado": null
         },
@@ -153,13 +155,14 @@
                 "ufSigla": "AL"
             },
             "unidadeSubRogada": null,
+            "usuarioNome": "BNC",
             "valorTotalEstimado": 4170786.18,
             "valorTotalHomologado": null
         }
     ],
-    "totalRegistros": 3,
-    "totalPaginas": 1,
+    "empty": false,
     "numeroPagina": 1,
     "paginasRestantes": 0,
-    "empty": false
+    "totalPaginas": 1,
+    "totalRegistros": 3
 }

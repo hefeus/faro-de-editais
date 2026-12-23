@@ -25,6 +25,7 @@ export type Licitacao = {
     aberta: boolean;
     pncp_url: string;
     link_sistema_origem: string | null;
+    plataforma_nome: string | null;
     salva: boolean;
 };
 

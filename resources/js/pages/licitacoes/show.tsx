@@ -431,7 +431,8 @@ export default function LicitacaoShow({
                                 rel="noopener noreferrer"
                             >
                                 <Send className="size-4" />
-                                Participar na plataforma
+                                Participar na{' '}
+                                {licitacao.plataforma_nome ?? 'plataforma'}
                                 <ExternalLink className="size-4" />
                             </a>
                         </Button>

@@ -46,6 +46,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  * @property string|null $amparo_legal_nome
  * @property string|null $amparo_legal_descricao
  * @property string|null $instrumento_convocatorio_nome
+ * @property string|null $plataforma_nome
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  * @property bool|null $salva
@@ -57,7 +58,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
     'numero_compra', 'modalidade_id', 'modalidade_nome', 'situacao_id', 'situacao_nome', 'objeto',
     'informacao_complementar', 'valor_estimado', 'srp', 'uf', 'municipio', 'codigo_ibge', 'link_sistema_origem',
     'publicada_em', 'abertura_em', 'encerramento_em', 'atualizada_no_pncp_em', 'processo', 'modo_disputa_nome',
-    'amparo_legal_nome', 'amparo_legal_descricao', 'instrumento_convocatorio_nome',
+    'amparo_legal_nome', 'amparo_legal_descricao', 'instrumento_convocatorio_nome', 'plataforma_nome',
 ])]
 class Licitacao extends Model
 {

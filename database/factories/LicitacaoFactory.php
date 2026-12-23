@@ -60,6 +60,7 @@ class LicitacaoFactory extends Factory
             'amparo_legal_nome' => 'Lei 14.133/2021, Art. 28, I',
             'amparo_legal_descricao' => 'pregão: modalidade de licitação obrigatória para aquisição de bens e serviços comuns',
             'instrumento_convocatorio_nome' => 'Edital',
+            'plataforma_nome' => 'BNC',
         ];
     }
 
