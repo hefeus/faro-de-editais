@@ -19,7 +19,7 @@ export default function SalvasIndex({
             <Head title={__('Saved tenders')} />
 
             <div>
-                <h1 className="flex items-center gap-2 text-2xl font-semibold">
+                <h1 className="flex items-center gap-2 font-display text-2xl font-semibold">
                     <Bookmark className="size-6 text-primary" />
                     {__('Saved tenders')}
                 </h1>

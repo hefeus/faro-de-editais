@@ -37,7 +37,7 @@ export default function AlertasIndex({ alerts, ufs, limite }: Props) {
 
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <h1 className="flex items-center gap-2 text-2xl font-semibold">
+                    <h1 className="flex items-center gap-2 font-display text-2xl font-semibold">
                         <Bell className="size-6 text-primary" />
                         {__('My alerts')}
                     </h1>
