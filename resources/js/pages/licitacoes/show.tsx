@@ -416,7 +416,7 @@ export default function LicitacaoShow({
                     </Deferred>
                 </div>
 
-                <h1 className="mt-4 text-2xl font-semibold">
+                <h1 className="mt-4 font-display text-2xl font-semibold">
                     {licitacao.objeto}
                 </h1>
 

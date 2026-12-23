@@ -36,7 +36,7 @@ export default function AuthSplitLayout({
 
                 <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
                     <div className="mb-8 space-y-2">
-                        <h1 className="text-2xl font-semibold tracking-tight">
+                        <h1 className="font-display text-2xl font-semibold tracking-tight">
                             {__(title)}
                         </h1>
                         <p className="text-sm text-muted-foreground">

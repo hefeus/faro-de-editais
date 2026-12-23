@@ -92,14 +92,14 @@ export default function LicitacoesIndex({ licitacoes, filters, ufs }: Props) {
         <>
             <Head title={__('Tenders')} />
 
-            <section className="relative overflow-hidden rounded-2xl bg-[oklch(0.27_0.06_230)] px-8 py-10 text-white">
+            <section className="relative overflow-hidden rounded-2xl bg-[#1f3d2b] px-8 py-10 text-white">
                 <div
                     aria-hidden
                     className="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full border border-white/10 [box-shadow:0_0_0_48px_rgb(255_255_255/0.03),0_0_0_96px_rgb(255_255_255/0.03)]"
                 />
                 <div className="relative flex flex-wrap items-center justify-between gap-6">
                     <div>
-                        <h1 className="text-3xl font-semibold tracking-tight">
+                        <h1 className="font-display text-3xl font-semibold tracking-tight">
                             Faro de Editais
                         </h1>
                         <p className="mt-2 max-w-xl text-white/75">
@@ -115,7 +115,7 @@ export default function LicitacoesIndex({ licitacoes, filters, ufs }: Props) {
                         trigger={
                             <Button
                                 size="lg"
-                                className="bg-[oklch(0.7_0.12_178)] text-white hover:bg-[oklch(0.65_0.12_178)]"
+                                className="bg-brand-gold text-[#1f3d2b] hover:bg-[#dcaa38]"
                             >
                                 <BellPlus className="size-4" />
                                 {__('Create alert')}

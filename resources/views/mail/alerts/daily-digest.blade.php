@@ -1,5 +1,5 @@
 @php
-    $teal = '#0f766e';
+    $brand = '#1f3d2b';
     $ink = '#0f172a';
     $muted = '#64748b';
     $line = '#e2e8f0';
@@ -30,8 +30,8 @@
             <td class="outer" align="center" style="padding:24px 12px;">
                 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px;">
                     <tr>
-                        <td class="gutter" bgcolor="{{ $teal }}" style="padding:20px 28px; border-radius:12px 12px 0 0; font-family:{!! $font !!}; font-size:18px; font-weight:bold; color:#ffffff;">
-                            Faro <span style="color:#99f6e4;">de Editais</span>
+                        <td class="gutter" bgcolor="{{ $brand }}" style="padding:20px 28px; border-radius:12px 12px 0 0; font-family:{!! $font !!}; font-size:18px; font-weight:bold; color:#ffffff;">
+                            Faro <span style="color:#e9b949;">de Editais</span>
                         </td>
                     </tr>
 
@@ -60,7 +60,7 @@
                                     <tr>
                                         <td class="card-body" style="padding:18px 20px; font-family:{!! $font !!};">
                                             <p style="margin:0 0 10px; font-size:12px; line-height:16px; color:{{ $muted }};">
-                                                <span style="display:inline-block; padding:2px 8px; border-radius:999px; font-weight:bold; {{ $aberta ? 'background-color:#ccfbf1; color:#115e59;' : 'background-color:#f1f5f9; color:#475569;' }}">{{ $aberta ? __('Open') : __('Closed') }}</span>
+                                                <span style="display:inline-block; padding:2px 8px; border-radius:999px; font-weight:bold; {{ $aberta ? 'background-color:#e3eee6; color:#1f3d2b;' : 'background-color:#f1f5f9; color:#475569;' }}">{{ $aberta ? __('Open') : __('Closed') }}</span>
                                                 &nbsp;{{ $licitacao->modalidade_nome }}
                                             </p>
                                             <a href="{{ route('licitacoes.show', $licitacao) }}" style="font-size:16px; line-height:22px; font-weight:bold; color:{{ $ink }}; text-decoration:none;">{{ Str::limit($licitacao->objeto, 180) }}</a>
@@ -75,7 +75,7 @@
                                             </table>
 
                                             <p style="margin:14px 0 0; font-size:13px;">
-                                                <a href="{{ route('licitacoes.show', $licitacao) }}" style="color:{{ $teal }}; font-weight:bold; text-decoration:none;">{{ __('View details and notice') }} &rarr;</a>
+                                                <a href="{{ route('licitacoes.show', $licitacao) }}" style="color:{{ $brand }}; font-weight:bold; text-decoration:none;">{{ __('View details and notice') }} &rarr;</a>
                                             </p>
                                         </td>
                                     </tr>
@@ -91,7 +91,7 @@
                             @endif
                             <table role="presentation" cellpadding="0" cellspacing="0" border="0">
                                 <tr>
-                                    <td bgcolor="{{ $teal }}" style="border-radius:8px;">
+                                    <td bgcolor="{{ $brand }}" style="border-radius:8px;">
                                         <a href="{{ $painelUrl }}" style="display:inline-block; padding:12px 24px; font-size:15px; font-weight:bold; color:#ffffff; text-decoration:none;">{{ __('View all on the dashboard') }}</a>
                                     </td>
                                 </tr>
@@ -102,7 +102,7 @@
                     <tr>
                         <td class="gutter" style="padding:20px 28px; border-radius:0 0 12px 12px; font-family:{!! $font !!}; font-size:12px; line-height:18px; color:{{ $muted }}; text-align:center;">
                             {{ __('You receive this email because you created an alert on :app.', ['app' => config('app.name')]) }}<br>
-                            <a href="{{ $alertasUrl }}" style="color:{{ $teal }};">{{ __('Manage alerts') }}</a>
+                            <a href="{{ $alertasUrl }}" style="color:{{ $brand }};">{{ __('Manage alerts') }}</a>
                         </td>
                     </tr>
                 </table>
