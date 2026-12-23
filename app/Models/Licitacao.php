@@ -141,7 +141,9 @@ class Licitacao extends Model
     {
         match ($ordenacao) {
             Ordenacao::Recentes => $query->orderByDesc('publicada_em'),
-            Ordenacao::Encerramento => $query->orderByRaw('encerramento_em ASC NULLS LAST'),
+            Ordenacao::Encerramento => $query
+                ->orderByRaw('CASE WHEN encerramento_em > ? THEN encerramento_em END ASC NULLS LAST', [now()])
+                ->orderByRaw('encerramento_em DESC NULLS FIRST'),
             Ordenacao::MaiorValor => $query->orderByRaw('valor_estimado DESC NULLS LAST'),
         };
 

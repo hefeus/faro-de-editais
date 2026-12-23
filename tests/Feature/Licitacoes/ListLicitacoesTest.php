@@ -94,6 +94,22 @@ it('sorts by the highest estimated value', function () {
             ->where('licitacoes.data.2.valor_estimado', null));
 });
 
+it('sorts open licitações by the nearest closing date and puts closed ones last', function () {
+    Licitacao::factory()->create(['objeto' => 'Encerrada há um ano', 'encerramento_em' => now()->subYear()]);
+    Licitacao::factory()->create(['objeto' => 'Encerra em 10 dias', 'encerramento_em' => now()->addDays(10)]);
+    Licitacao::factory()->create(['objeto' => 'Sem data', 'encerramento_em' => null]);
+    Licitacao::factory()->create(['objeto' => 'Encerrada ontem', 'encerramento_em' => now()->subDay()]);
+    Licitacao::factory()->create(['objeto' => 'Encerra amanhã', 'encerramento_em' => now()->addDay()]);
+
+    $this->get('/?ordenacao=encerramento')
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('licitacoes.data.0.objeto', 'Encerra amanhã')
+            ->where('licitacoes.data.1.objeto', 'Encerra em 10 dias')
+            ->where('licitacoes.data.2.objeto', 'Sem data')
+            ->where('licitacoes.data.3.objeto', 'Encerrada ontem')
+            ->where('licitacoes.data.4.objeto', 'Encerrada há um ano'));
+});
+
 it('paginates 20 licitações per page', function () {
     Licitacao::factory()->count(25)->create();
 
