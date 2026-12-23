@@ -32,7 +32,7 @@ class SavedLicitacaoController extends Controller
     {
         $request->user()->licitacoesSalvas()->syncWithoutDetaching([$licitacao->getKey()]);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Licitação salva.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Tender saved.')]);
 
         return back();
     }
@@ -41,7 +41,7 @@ class SavedLicitacaoController extends Controller
     {
         $request->user()->licitacoesSalvas()->detach($licitacao->getKey());
 
-        Inertia::flash('toast', ['type' => 'info', 'message' => 'Licitação removida das salvas.']);
+        Inertia::flash('toast', ['type' => 'info', 'message' => __('Tender removed from saved.')]);
 
         return back();
     }

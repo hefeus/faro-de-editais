@@ -33,7 +33,7 @@ class SaveAlertRequest extends FormRequest
                 $semFiltro = blank($this->input('palavra_chave')) && blank($this->input('uf'));
 
                 if ($semFiltro) {
-                    $validator->errors()->add('palavra_chave', 'Informe uma palavra-chave ou um estado.');
+                    $validator->errors()->add('palavra_chave', __('Enter a keyword or a state.'));
                 }
             },
         ];

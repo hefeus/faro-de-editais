@@ -6,6 +6,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select';
+import { useTranslations } from '@/lib/i18n';
 
 const TODOS = 'todos';
 
@@ -17,6 +18,8 @@ type Props = {
 };
 
 export function UfSelect({ id, ufs, value, onChange }: Props) {
+    const { __ } = useTranslations();
+
     return (
         <Select
             value={value ?? TODOS}
@@ -27,7 +30,7 @@ export function UfSelect({ id, ufs, value, onChange }: Props) {
                 <SelectValue />
             </SelectTrigger>
             <SelectContent>
-                <SelectItem value={TODOS}>Todos os estados</SelectItem>
+                <SelectItem value={TODOS}>{__('All states')}</SelectItem>
                 {ufs.map((uf) => (
                     <SelectItem key={uf} value={uf}>
                         {uf}

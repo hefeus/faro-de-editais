@@ -24,6 +24,7 @@ import {
     SelectValue,
 } from '@/components/ui/select';
 import { formatNumber } from '@/lib/format';
+import { useTranslations } from '@/lib/i18n';
 import { index as licitacoesIndex } from '@/routes/licitacoes';
 import type {
     Licitacao,
@@ -40,16 +41,16 @@ type Props = {
 };
 
 const PERIODOS: Record<Periodo, string> = {
-    hoje: 'Hoje',
-    '7d': 'Últimos 7 dias',
-    '15d': 'Últimos 15 dias',
-    '30d': 'Últimos 30 dias',
+    hoje: 'Today',
+    '7d': 'Last 7 days',
+    '15d': 'Last 15 days',
+    '30d': 'Last 30 days',
 };
 
 const ORDENACOES: Record<Ordenacao, string> = {
-    recentes: 'Mais recentes',
-    encerramento: 'Encerramento mais próximo',
-    maior_valor: 'Maior valor',
+    recentes: 'Most recent',
+    encerramento: 'Closing soonest',
+    maior_valor: 'Highest value',
 };
 
 function visit(filters: ListFilters) {
@@ -67,6 +68,7 @@ function visit(filters: ListFilters) {
 }
 
 export default function LicitacoesIndex({ licitacoes, filters, ufs }: Props) {
+    const { __ } = useTranslations();
     const [form, setForm] = useState<ListFilters>(filters);
 
     const submit = (event: FormEvent) => {
@@ -88,7 +90,7 @@ export default function LicitacoesIndex({ licitacoes, filters, ufs }: Props) {
 
     return (
         <>
-            <Head title="Licitações" />
+            <Head title={__('Tenders')} />
 
             <section className="relative overflow-hidden rounded-2xl bg-[oklch(0.27_0.06_230)] px-8 py-10 text-white">
                 <div
@@ -101,8 +103,9 @@ export default function LicitacoesIndex({ licitacoes, filters, ufs }: Props) {
                             Faro de Editais
                         </h1>
                         <p className="mt-2 max-w-xl text-white/75">
-                            Explore pregões e concorrências publicados no PNCP,
-                            salve oportunidades e receba alertas diários.
+                            {__(
+                                'Explore auctions and competitive biddings published on PNCP, save opportunities and receive daily alerts.',
+                            )}
                         </p>
                     </div>
                     <CreateAlertDialog
@@ -115,7 +118,7 @@ export default function LicitacoesIndex({ licitacoes, filters, ufs }: Props) {
                                 className="bg-[oklch(0.7_0.12_178)] text-white hover:bg-[oklch(0.65_0.12_178)]"
                             >
                                 <BellPlus className="size-4" />
-                                Criar alerta
+                                {__('Create alert')}
                             </Button>
                         }
                     />
@@ -131,25 +134,27 @@ export default function LicitacoesIndex({ licitacoes, filters, ufs }: Props) {
                         <div className="flex items-center justify-between border-b pb-4">
                             <h2 className="flex items-center gap-2 text-lg font-semibold">
                                 <SlidersHorizontal className="size-5 text-primary" />
-                                Filtros
+                                {__('Filters')}
                             </h2>
                             <button
                                 type="button"
                                 onClick={clear}
                                 className="text-sm font-medium text-primary hover:underline"
                             >
-                                Limpar
+                                {__('Clear')}
                             </button>
                         </div>
 
                         <div className="space-y-2">
-                            <Label htmlFor="palavra_chave">Palavra-chave</Label>
+                            <Label htmlFor="palavra_chave">
+                                {__('Keyword')}
+                            </Label>
                             <div className="relative">
                                 <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
                                 <Input
                                     id="palavra_chave"
                                     className="pl-9"
-                                    placeholder="Objeto, órgão ou cidade"
+                                    placeholder={__('Object, agency or city')}
                                     value={form.palavra_chave ?? ''}
                                     onChange={(event) =>
                                         setForm({
@@ -162,7 +167,7 @@ export default function LicitacoesIndex({ licitacoes, filters, ufs }: Props) {
                         </div>
 
                         <div className="space-y-2">
-                            <Label htmlFor="uf">Estado</Label>
+                            <Label htmlFor="uf">{__('State')}</Label>
                             <UfSelect
                                 id="uf"
                                 ufs={ufs}
@@ -172,7 +177,7 @@ export default function LicitacoesIndex({ licitacoes, filters, ufs }: Props) {
                         </div>
 
                         <div className="space-y-2">
-                            <Label htmlFor="periodo">Publicação</Label>
+                            <Label htmlFor="periodo">{__('Publication')}</Label>
                             <Select
                                 value={form.periodo}
                                 onValueChange={(periodo) =>
@@ -193,7 +198,7 @@ export default function LicitacoesIndex({ licitacoes, filters, ufs }: Props) {
                                                 key={value}
                                                 value={value}
                                             >
-                                                {label}
+                                                {__(label)}
                                             </SelectItem>
                                         ),
                                     )}
@@ -213,13 +218,13 @@ export default function LicitacoesIndex({ licitacoes, filters, ufs }: Props) {
                                 }
                             />
                             <Label htmlFor="somente_abertas">
-                                Somente abertas
+                                {__('Open only')}
                             </Label>
                         </div>
 
                         <Button type="submit" className="w-full" size="lg">
                             <Search className="size-4" />
-                            Buscar licitações
+                            {__('Search tenders')}
                         </Button>
                     </form>
                 </aside>
@@ -227,10 +232,12 @@ export default function LicitacoesIndex({ licitacoes, filters, ufs }: Props) {
                 <section className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-4">
                         <p className="text-lg font-semibold">
-                            {formatNumber(licitacoes.meta.total)}{' '}
-                            {licitacoes.meta.total === 1
-                                ? 'licitação encontrada'
-                                : 'licitações encontradas'}
+                            {__(
+                                licitacoes.meta.total === 1
+                                    ? ':count tender found'
+                                    : ':count tenders found',
+                                { count: formatNumber(licitacoes.meta.total) },
+                            )}
                         </p>
                         <Select
                             value={filters.ordenacao}
@@ -243,7 +250,7 @@ export default function LicitacoesIndex({ licitacoes, filters, ufs }: Props) {
                         >
                             <SelectTrigger
                                 className="w-64"
-                                aria-label="Ordenação"
+                                aria-label={__('Sort order')}
                             >
                                 <ArrowDownWideNarrow className="size-4 text-muted-foreground" />
                                 <SelectValue />
@@ -252,7 +259,7 @@ export default function LicitacoesIndex({ licitacoes, filters, ufs }: Props) {
                                 {Object.entries(ORDENACOES).map(
                                     ([value, label]) => (
                                         <SelectItem key={value} value={value}>
-                                            {label}
+                                            {__(label)}
                                         </SelectItem>
                                     ),
                                 )}
@@ -262,7 +269,7 @@ export default function LicitacoesIndex({ licitacoes, filters, ufs }: Props) {
 
                     {licitacoes.data.length === 0 ? (
                         <div className="rounded-xl border border-dashed p-12 text-center text-muted-foreground">
-                            Nenhuma licitação corresponde aos filtros.
+                            {__('No tender matches the filters.')}
                         </div>
                     ) : (
                         licitacoes.data.map((licitacao) => (

@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useTranslations } from '@/lib/i18n';
 import { login } from '@/routes';
 import { store } from '@/routes/alertas';
 import type { LicitacaoFilters } from '@/types';
@@ -28,6 +29,7 @@ type Props = {
 
 export function CreateAlertDialog({ ufs, initial, trigger }: Props) {
     const { auth } = usePage().props;
+    const { __ } = useTranslations();
     const [open, setOpen] = useState(false);
     const form = useForm({
         palavra_chave: initial?.palavra_chave ?? '',
@@ -57,26 +59,27 @@ export function CreateAlertDialog({ ufs, initial, trigger }: Props) {
                 <DialogHeader>
                     <DialogTitle className="flex items-center gap-2">
                         <BellPlus className="size-5 text-primary" />
-                        Criar alerta diário
+                        {__('Create daily alert')}
                     </DialogTitle>
                     <DialogDescription>
-                        Às 7h de Brasília, receba as novas publicações que
-                        correspondem aos filtros. Sem resultados, não enviamos
-                        e-mail. O resumo vai para {auth.user.email}.
+                        {__(
+                            'At 7 a.m. Brasília time, receive the new publications that match the filters. Without results, we send no email. The digest goes to :email.',
+                            { email: auth.user.email },
+                        )}
                     </DialogDescription>
                 </DialogHeader>
 
                 <form onSubmit={submit} className="space-y-5">
                     <div className="space-y-2">
                         <Label htmlFor="alerta_palavra_chave">
-                            Palavra-chave
+                            {__('Keyword')}
                         </Label>
                         <div className="relative">
                             <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
                             <Input
                                 id="alerta_palavra_chave"
                                 className="pl-9"
-                                placeholder="Objeto, órgão ou cidade"
+                                placeholder={__('Object, agency or city')}
                                 value={form.data.palavra_chave ?? ''}
                                 onChange={(event) =>
                                     form.setData(
@@ -90,7 +93,7 @@ export function CreateAlertDialog({ ufs, initial, trigger }: Props) {
                     </div>
 
                     <div className="space-y-2">
-                        <Label htmlFor="alerta_uf">Estado</Label>
+                        <Label htmlFor="alerta_uf">{__('State')}</Label>
                         <UfSelect
                             id="alerta_uf"
                             ufs={ufs}
@@ -112,7 +115,7 @@ export function CreateAlertDialog({ ufs, initial, trigger }: Props) {
                             }
                         />
                         <Label htmlFor="alerta_somente_abertas">
-                            Somente abertas
+                            {__('Open only')}
                         </Label>
                     </div>
 
@@ -122,7 +125,7 @@ export function CreateAlertDialog({ ufs, initial, trigger }: Props) {
                         size="lg"
                         disabled={form.processing}
                     >
-                        Cadastrar alerta
+                        {__('Save alert')}
                     </Button>
                 </form>
             </DialogContent>

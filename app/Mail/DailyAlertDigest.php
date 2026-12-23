@@ -29,7 +29,10 @@ class DailyAlertDigest extends Mailable implements ShouldQueue
     {
         $descricao = $this->alert->palavra_chave ?? $this->alert->uf?->value;
 
-        return new Envelope(subject: "{$this->titulo()} para \"{$descricao}\"");
+        return new Envelope(subject: __(':title for ":description"', [
+            'title' => $this->titulo(),
+            'description' => $descricao,
+        ]));
     }
 
     public function content(): Content
@@ -52,15 +55,15 @@ class DailyAlertDigest extends Mailable implements ShouldQueue
 
     private function titulo(): string
     {
-        return $this->total === 1 ? '1 nova licitação' : "{$this->total} novas licitações";
+        return trans_choice(':count new tender|:count new tenders', $this->total);
     }
 
     private function descricaoFiltros(): string
     {
         return collect([
-            $this->alert->palavra_chave === null ? 'Qualquer objeto' : "Palavra-chave \"{$this->alert->palavra_chave}\"",
-            $this->alert->uf->value ?? 'todos os estados',
-            $this->alert->somente_abertas ? 'somente abertas' : null,
+            $this->alert->palavra_chave === null ? __('Any object') : __('Keyword ":keyword"', ['keyword' => $this->alert->palavra_chave]),
+            $this->alert->uf->value ?? __('all states'),
+            $this->alert->somente_abertas ? __('open only') : null,
         ])->filter()->implode(' · ');
     }
 }

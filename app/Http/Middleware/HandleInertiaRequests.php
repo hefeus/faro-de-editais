@@ -4,6 +4,8 @@ namespace App\Http\Middleware;
 
 use App\Models\SyncRun;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Lang;
+use Inertia\Inertia;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -43,6 +45,7 @@ class HandleInertiaRequests extends Middleware
                 'user' => $request->user(),
             ],
             'ultimaSincronizacao' => fn (): ?string => SyncRun::lastSucceededAt()?->toIso8601String(),
+            'translations' => Inertia::once(fn (): array => Lang::getLoader()->load(app()->getLocale(), '*', '*')),
         ];
     }
 }

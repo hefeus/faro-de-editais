@@ -5,24 +5,31 @@ import { PrazoRestanteBadge } from '@/components/prazo-restante-badge';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { formatCurrency, formatDate, formatPrazo } from '@/lib/format';
+import { useTranslations } from '@/lib/i18n';
 import { show } from '@/routes/licitacoes';
 import type { Licitacao } from '@/types';
 
 export function LicitacaoCard({ licitacao }: { licitacao: Licitacao }) {
+    const { __ } = useTranslations();
+
     return (
         <article className="rounded-xl border bg-card p-5 shadow-xs transition-shadow hover:shadow-sm">
             <div className="flex items-start justify-between gap-4">
                 <div className="flex flex-wrap items-center gap-2">
                     <Badge variant={licitacao.aberta ? 'default' : 'secondary'}>
-                        {licitacao.aberta ? 'Aberta' : 'Encerrada'}
+                        {licitacao.aberta ? __('Open') : __('Closed')}
                     </Badge>
                     <PrazoRestanteBadge licitacao={licitacao} />
                     <Badge variant="outline">{licitacao.modalidade_nome}</Badge>
                     {licitacao.srp && (
-                        <Badge variant="outline">Registro de preços</Badge>
+                        <Badge variant="outline">
+                            {__('Price registration')}
+                        </Badge>
                     )}
                     <span className="text-xs text-muted-foreground">
-                        Publicada em {formatDate(licitacao.publicada_em)}
+                        {__('Published on :date', {
+                            date: formatDate(licitacao.publicada_em),
+                        })}
                     </span>
                 </div>
                 <BookmarkButton licitacao={licitacao} />
@@ -30,7 +37,7 @@ export function LicitacaoCard({ licitacao }: { licitacao: Licitacao }) {
 
             <Link
                 href={show(licitacao.id)}
-                className="mt-3 line-clamp-2 block text-lg font-semibold hover:text-primary"
+                className="mt-3 line-clamp-2 text-lg font-semibold hover:text-primary"
             >
                 {licitacao.objeto}
             </Link>
@@ -52,25 +59,27 @@ export function LicitacaoCard({ licitacao }: { licitacao: Licitacao }) {
                 <div className="flex flex-wrap gap-8">
                     <div>
                         <p className="text-xs text-muted-foreground">
-                            Valor estimado
+                            {__('Estimated value')}
                         </p>
                         <p className="font-semibold">
-                            {formatCurrency(licitacao.valor_estimado)}
+                            {formatCurrency(licitacao.valor_estimado, __)}
                         </p>
                     </div>
                     <div>
                         <p className="text-xs text-muted-foreground">
-                            Término do recebimento de propostas
+                            {__('Proposal submission deadline')}
                         </p>
                         <p className="flex items-center gap-1.5 font-semibold">
                             <Clock className="size-4" />
-                            {formatPrazo(licitacao.encerramento_em)}
+                            {formatPrazo(licitacao.encerramento_em, __)}
                         </p>
                     </div>
                 </div>
                 <div className="flex gap-2">
                     <Button variant="outline" asChild>
-                        <Link href={show(licitacao.id)}>Ver detalhes</Link>
+                        <Link href={show(licitacao.id)}>
+                            {__('View details')}
+                        </Link>
                     </Button>
                     <Button variant="outline" asChild>
                         <a
@@ -78,7 +87,7 @@ export function LicitacaoCard({ licitacao }: { licitacao: Licitacao }) {
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            Ver no PNCP
+                            {__('View on PNCP')}
                             <ExternalLink className="size-4" />
                         </a>
                     </Button>

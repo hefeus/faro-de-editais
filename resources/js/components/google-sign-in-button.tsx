@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button';
+import { useTranslations } from '@/lib/i18n';
 import { redirect } from '@/routes/google';
 
 function GoogleIcon() {
@@ -25,18 +26,20 @@ function GoogleIcon() {
 }
 
 export function GoogleSignInButton() {
+    const { __ } = useTranslations();
+
     return (
         <div className="flex flex-col gap-6">
             <Button variant="outline" className="w-full" asChild>
                 <a href={redirect.url()}>
                     <GoogleIcon />
-                    Continuar com Google
+                    {__('Continue with Google')}
                 </a>
             </Button>
 
             <div className="flex items-center gap-3 text-xs text-muted-foreground uppercase">
                 <span className="h-px flex-1 bg-border" />
-                ou
+                {__('or')}
                 <span className="h-px flex-1 bg-border" />
             </div>
         </div>

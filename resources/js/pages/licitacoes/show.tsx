@@ -22,6 +22,7 @@ import {
     formatNumber,
     formatPrazo,
 } from '@/lib/format';
+import { useTranslations } from '@/lib/i18n';
 import { index as licitacoesIndex } from '@/routes/licitacoes';
 import type { CompraDetalhes, Item, Licitacao } from '@/types';
 
@@ -32,9 +33,9 @@ type Props = {
 };
 
 const SECOES = [
-    { id: 'edital', label: 'Edital' },
-    { id: 'itens', label: 'Itens' },
-    { id: 'documentos', label: 'Documentos' },
+    { id: 'edital', label: 'Notice' },
+    { id: 'itens', label: 'Items' },
+    { id: 'documentos', label: 'Documents' },
 ] as const;
 
 function Info({ label, children }: { label: string; children: ReactNode }) {
@@ -56,12 +57,23 @@ function DetalhesFallback() {
     );
 }
 
-function Indisponivel({ recurso }: { recurso: string }) {
+const MENSAGENS_INDISPONIVEL = {
+    documentos:
+        'Documents unavailable right now. Try again in a few minutes or check directly on PNCP.',
+    itens: 'Items unavailable right now. Try again in a few minutes or check directly on PNCP.',
+} as const;
+
+function Indisponivel({
+    recurso,
+}: {
+    recurso: keyof typeof MENSAGENS_INDISPONIVEL;
+}) {
+    const { __ } = useTranslations();
+
     return (
         <p className="flex items-center gap-2 rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
             <TriangleAlert className="size-4" />
-            {recurso} indisponíveis no momento. Tente novamente em alguns
-            minutos ou consulte direto no PNCP.
+            {__(MENSAGENS_INDISPONIVEL[recurso])}
         </p>
     );
 }
@@ -88,6 +100,7 @@ function BeneficiosMeEpp({ detalhes }: { detalhes?: CompraDetalhes }) {
 }
 
 function CriterioJulgamento({ detalhes }: { detalhes?: CompraDetalhes }) {
+    const { __ } = useTranslations();
     const criterios = valoresDistintos(
         detalhes?.itens ?? [],
         'criterioJulgamentoNome',
@@ -97,13 +110,15 @@ function CriterioJulgamento({ detalhes }: { detalhes?: CompraDetalhes }) {
         return '—';
     }
 
-    return criterios.length === 1 ? criterios[0] : 'Varia por item';
+    return criterios.length === 1 ? criterios[0] : __('Varies by item');
 }
 
 function NavegacaoSecoes() {
+    const { __ } = useTranslations();
+
     return (
         <nav
-            aria-label="Seções da licitação"
+            aria-label={__('Tender sections')}
             className="sticky top-0 z-10 -mx-4 border-b bg-background/95 px-4 py-2 backdrop-blur"
         >
             <ul className="flex items-center gap-1 text-sm">
@@ -118,7 +133,7 @@ function NavegacaoSecoes() {
                             href={`#${secao.id}`}
                             className="rounded-md px-2 py-1 font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
                         >
-                            {secao.label}
+                            {__(secao.label)}
                         </a>
                     </li>
                 ))}
@@ -134,27 +149,30 @@ function DadosDoEdital({
     licitacao: Licitacao;
     detalhes?: CompraDetalhes;
 }) {
+    const { __ } = useTranslations();
     const numeroEdital = licitacao.numero_compra
         ? `${licitacao.numero_compra}/${licitacao.ano_compra}`
         : '—';
 
     return (
         <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <Info label="Órgão">{licitacao.orgao_nome}</Info>
+            <Info label={__('Agency')}>{licitacao.orgao_nome}</Info>
             <Info label="CNPJ">{formatCnpj(licitacao.orgao_cnpj)}</Info>
-            <Info label="Unidade compradora">
+            <Info label={__('Purchasing unit')}>
                 {licitacao.unidade_nome ?? '—'}
             </Info>
-            <Info label="Nº do edital">{numeroEdital}</Info>
-            <Info label="Nº do processo">{licitacao.processo ?? '—'}</Info>
-            <Info label="Modalidade">{licitacao.modalidade_nome}</Info>
-            <Info label="Modo de disputa">
+            <Info label={__('Notice number')}>{numeroEdital}</Info>
+            <Info label={__('Process number')}>
+                {licitacao.processo ?? '—'}
+            </Info>
+            <Info label={__('Modality')}>{licitacao.modalidade_nome}</Info>
+            <Info label={__('Dispute mode')}>
                 {licitacao.modo_disputa_nome ?? '—'}
             </Info>
-            <Info label="Instrumento convocatório">
+            <Info label={__('Call instrument')}>
                 {licitacao.instrumento_convocatorio_nome ?? '—'}
             </Info>
-            <Info label="Critério de julgamento">
+            <Info label={__('Judgment criterion')}>
                 <Deferred
                     data="detalhes"
                     fallback={<Skeleton className="h-5 w-32" />}
@@ -162,7 +180,7 @@ function DadosDoEdital({
                     <CriterioJulgamento detalhes={detalhes} />
                 </Deferred>
             </Info>
-            <Info label="Amparo legal">
+            <Info label={__('Legal basis')}>
                 {licitacao.amparo_legal_nome ?? '—'}
                 {licitacao.amparo_legal_descricao && (
                     <span className="mt-1 block text-xs font-normal text-muted-foreground">
@@ -170,20 +188,22 @@ function DadosDoEdital({
                     </span>
                 )}
             </Info>
-            <Info label="Situação">{licitacao.situacao_nome}</Info>
+            <Info label={__('Status')}>{licitacao.situacao_nome}</Info>
         </dl>
     );
 }
 
 function Documentos({ detalhes }: { detalhes?: CompraDetalhes }) {
+    const { __ } = useTranslations();
+
     if (!detalhes?.disponivel) {
-        return <Indisponivel recurso="Documentos" />;
+        return <Indisponivel recurso="documentos" />;
     }
 
     if (detalhes.documentos.length === 0) {
         return (
             <p className="text-sm text-muted-foreground">
-                O órgão ainda não publicou documentos.
+                {__('The agency has not published documents yet.')}
             </p>
         );
     }
@@ -206,7 +226,7 @@ function Documentos({ detalhes }: { detalhes?: CompraDetalhes }) {
                             <span className="text-xs text-muted-foreground">
                                 {documento.tipo}
                                 {documento.dataPublicacaoPncp &&
-                                    ` · publicado em ${formatDate(documento.dataPublicacaoPncp)}`}
+                                    ` · ${__('published on :date', { date: formatDate(documento.dataPublicacaoPncp) })}`}
                             </span>
                         </span>
                         <ExternalLink className="size-4 text-muted-foreground" />
@@ -218,9 +238,10 @@ function Documentos({ detalhes }: { detalhes?: CompraDetalhes }) {
 }
 
 function ValorDoItem({ item, valor }: { item: Item; valor: number | null }) {
+    const { __ } = useTranslations();
     const valorSigiloso = item.orcamentoSigiloso && valor === null;
 
-    return valorSigiloso ? 'Sigiloso' : formatCurrency(valor);
+    return valorSigiloso ? __('Confidential') : formatCurrency(valor, __);
 }
 
 function ItemMeta({ item }: { item: Item }) {
@@ -238,6 +259,7 @@ function ItemMeta({ item }: { item: Item }) {
 }
 
 function ResumoDosItens({ detalhes }: { detalhes: CompraDetalhes }) {
+    const { __ } = useTranslations();
     const itensComValor = detalhes.itens.filter(
         (item) => item.valorTotal !== null,
     );
@@ -252,7 +274,9 @@ function ResumoDosItens({ detalhes }: { detalhes: CompraDetalhes }) {
         <div className="space-y-3">
             <p className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
                 <span>
-                    <span className="text-muted-foreground">Itens: </span>
+                    <span className="text-muted-foreground">
+                        {__('Items')}:{' '}
+                    </span>
                     <span className="font-semibold">
                         {formatNumber(quantidade)}
                     </span>
@@ -260,21 +284,24 @@ function ResumoDosItens({ detalhes }: { detalhes: CompraDetalhes }) {
                 <span>
                     <span className="text-muted-foreground">
                         {somaParcial
-                            ? 'Soma estimada (parcial): '
-                            : 'Soma estimada: '}
+                            ? __('Estimated sum (partial)')
+                            : __('Estimated sum')}
+                        :{' '}
                     </span>
                     <span className="font-semibold">
                         {itensComValor.length === 0
                             ? '—'
-                            : formatCurrency(soma)}
+                            : formatCurrency(soma, __)}
                     </span>
                 </span>
             </p>
             {detalhes.itensNoLimite && (
                 <p className="flex items-center gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm">
                     <TriangleAlert className="size-4 shrink-0 text-amber-600" />
-                    Mostrando os primeiros {formatNumber(quantidade)} itens. A
-                    lista pode estar incompleta; veja o restante no PNCP.
+                    {__(
+                        'Showing the first :count items. The list may be incomplete; see the rest on PNCP.',
+                        { count: formatNumber(quantidade) },
+                    )}
                 </p>
             )}
         </div>
@@ -282,14 +309,16 @@ function ResumoDosItens({ detalhes }: { detalhes: CompraDetalhes }) {
 }
 
 function Itens({ detalhes }: { detalhes?: CompraDetalhes }) {
+    const { __ } = useTranslations();
+
     if (!detalhes?.disponivel) {
-        return <Indisponivel recurso="Itens" />;
+        return <Indisponivel recurso="itens" />;
     }
 
     if (detalhes.itens.length === 0) {
         return (
             <p className="text-sm text-muted-foreground">
-                Nenhum item informado.
+                {__('No item informed.')}
             </p>
         );
     }
@@ -301,11 +330,15 @@ function Itens({ detalhes }: { detalhes?: CompraDetalhes }) {
                 <table className="w-full text-sm">
                     <thead className="bg-muted/50 text-left text-xs text-muted-foreground">
                         <tr>
-                            <th className="p-3">Item</th>
-                            <th className="p-3">Descrição</th>
-                            <th className="p-3 text-right">Quantidade</th>
-                            <th className="p-3 text-right">Valor unitário</th>
-                            <th className="p-3 text-right">Valor total</th>
+                            <th className="p-3">{__('Item')}</th>
+                            <th className="p-3">{__('Description')}</th>
+                            <th className="p-3 text-right">{__('Quantity')}</th>
+                            <th className="p-3 text-right">
+                                {__('Unit value')}
+                            </th>
+                            <th className="p-3 text-right">
+                                {__('Total value')}
+                            </th>
                         </tr>
                     </thead>
                     <tbody className="divide-y">
@@ -348,6 +381,8 @@ export default function LicitacaoShow({
     informacaoComplementar,
     detalhes,
 }: Props) {
+    const { __ } = useTranslations();
+
     return (
         <>
             <Head title={licitacao.objeto.slice(0, 60)} />
@@ -357,7 +392,7 @@ export default function LicitacaoShow({
                 className="flex w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
             >
                 <ArrowLeft className="size-4" />
-                Voltar para as licitações
+                {__('Back to tenders')}
             </Link>
 
             <section className="rounded-xl border bg-card p-6">
@@ -366,13 +401,15 @@ export default function LicitacaoShow({
                         <BookmarkButton licitacao={licitacao} />
                     </span>
                     <Badge variant={licitacao.aberta ? 'default' : 'secondary'}>
-                        {licitacao.aberta ? 'Aberta' : 'Encerrada'}
+                        {licitacao.aberta ? __('Open') : __('Closed')}
                     </Badge>
                     <PrazoRestanteBadge licitacao={licitacao} />
                     <Badge variant="outline">{licitacao.modalidade_nome}</Badge>
                     <Badge variant="outline">{licitacao.situacao_nome}</Badge>
                     {licitacao.srp && (
-                        <Badge variant="outline">Registro de preços</Badge>
+                        <Badge variant="outline">
+                            {__('Price registration')}
+                        </Badge>
                     )}
                     <Deferred data="detalhes" fallback={<></>}>
                         <BeneficiosMeEpp detalhes={detalhes} />
@@ -399,19 +436,19 @@ export default function LicitacaoShow({
                 </div>
 
                 <dl className="mt-6 grid gap-6 border-t pt-6 sm:grid-cols-2 lg:grid-cols-4">
-                    <Info label="Valor estimado">
-                        {formatCurrency(licitacao.valor_estimado)}
+                    <Info label={__('Estimated value')}>
+                        {formatCurrency(licitacao.valor_estimado, __)}
                     </Info>
-                    <Info label="Publicação">
-                        {formatPrazo(licitacao.publicada_em)}
+                    <Info label={__('Publication')}>
+                        {formatPrazo(licitacao.publicada_em, __)}
                     </Info>
-                    <Info label="Início do recebimento de propostas">
-                        {formatPrazo(licitacao.abertura_em)}
+                    <Info label={__('Proposal submission start')}>
+                        {formatPrazo(licitacao.abertura_em, __)}
                     </Info>
-                    <Info label="Término do recebimento de propostas">
+                    <Info label={__('Proposal submission deadline')}>
                         <span className="flex items-center gap-1.5">
                             <CalendarClock className="size-4 shrink-0" />
-                            {formatPrazo(licitacao.encerramento_em)}
+                            {formatPrazo(licitacao.encerramento_em, __)}
                         </span>
                     </Info>
                 </dl>
@@ -431,8 +468,11 @@ export default function LicitacaoShow({
                                 rel="noopener noreferrer"
                             >
                                 <Send className="size-4" />
-                                Participar na{' '}
-                                {licitacao.plataforma_nome ?? 'plataforma'}
+                                {__('Participate on :platform', {
+                                    platform:
+                                        licitacao.plataforma_nome ??
+                                        __('the platform'),
+                                })}
                                 <ExternalLink className="size-4" />
                             </a>
                         </Button>
@@ -450,13 +490,15 @@ export default function LicitacaoShow({
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            Ver no PNCP
+                            {__('View on PNCP')}
                             <ExternalLink className="size-4" />
                         </a>
                     </Button>
                 </div>
                 <p className="mt-2 text-xs text-muted-foreground">
-                    Nº de controle PNCP: {licitacao.numero_controle_pncp}
+                    {__('PNCP control number: :number', {
+                        number: licitacao.numero_controle_pncp,
+                    })}
                 </p>
             </section>
 
@@ -466,7 +508,9 @@ export default function LicitacaoShow({
                 id="edital"
                 className="scroll-mt-16 rounded-xl border bg-card p-6"
             >
-                <h2 className="mb-4 text-lg font-semibold">Dados do edital</h2>
+                <h2 className="mb-4 text-lg font-semibold">
+                    {__('Notice data')}
+                </h2>
                 <DadosDoEdital licitacao={licitacao} detalhes={detalhes} />
             </section>
 
@@ -474,7 +518,7 @@ export default function LicitacaoShow({
                 id="itens"
                 className="scroll-mt-16 rounded-xl border bg-card p-6"
             >
-                <h2 className="mb-4 text-lg font-semibold">Itens</h2>
+                <h2 className="mb-4 text-lg font-semibold">{__('Items')}</h2>
                 <Deferred data="detalhes" fallback={<DetalhesFallback />}>
                     <Itens detalhes={detalhes} />
                 </Deferred>
@@ -485,7 +529,7 @@ export default function LicitacaoShow({
                 className="scroll-mt-16 rounded-xl border bg-card p-6"
             >
                 <h2 className="mb-4 text-lg font-semibold">
-                    Documentos do edital
+                    {__('Notice documents')}
                 </h2>
                 <Deferred data="detalhes" fallback={<DetalhesFallback />}>
                     <Documentos detalhes={detalhes} />
