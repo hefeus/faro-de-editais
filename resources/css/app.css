@@ -105,10 +105,10 @@
     --sidebar-ring: oklch(0.87 0 0);
 }
 
+.dark {
     --brand-badge: #f3f1e8;
     --brand-mark: #1f3d2b;
     --brand-gold: #e9b949;
-.dark {
     --background: oklch(0.145 0 0);
     --foreground: oklch(0.985 0 0);
     --card: oklch(0.145 0 0);
