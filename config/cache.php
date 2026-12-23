@@ -1,5 +1,7 @@
 <?php
 
+use App\Data\AuthShowcase;
+use App\Data\ShowcaseLicitacao;
 use App\Integrations\Pncp\Data\CompraDetalhes;
 use App\Integrations\Pncp\Data\Documento;
 use App\Integrations\Pncp\Data\Item;
@@ -135,6 +137,8 @@ return [
     */
 
     'serializable_classes' => [
+        AuthShowcase::class,
+        ShowcaseLicitacao::class,
         CompraDetalhes::class,
         Documento::class,
         Item::class,

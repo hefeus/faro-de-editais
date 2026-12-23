@@ -1,44 +1,53 @@
 import { Link, usePage } from '@inertiajs/react';
-import AppLogoIcon from '@/components/app-logo-icon';
+import { ArrowLeft } from 'lucide-react';
+import AppLogo from '@/components/app-logo';
+import { AuthShowcase } from '@/components/auth-showcase';
+import type { AuthShowcaseData } from '@/components/auth-showcase';
+import { useTranslations } from '@/lib/i18n';
 import { index as home } from '@/routes/licitacoes';
 import type { AuthLayoutProps } from '@/types';
 
 export default function AuthSplitLayout({
     children,
-    title,
-    description,
+    title = '',
+    description = '',
 }: AuthLayoutProps) {
-    const { name } = usePage().props;
+    const { __ } = useTranslations();
+    const { vitrine } = usePage<{ vitrine?: AuthShowcaseData }>().props;
 
     return (
-        <div className="relative grid h-dvh flex-col items-center justify-center px-8 sm:px-0 lg:max-w-none lg:grid-cols-2 lg:px-0">
-            <div className="relative hidden h-full flex-col bg-muted p-10 text-white lg:flex dark:border-r">
-                <div className="absolute inset-0 bg-zinc-900" />
-                <Link
-                    href={home()}
-                    className="relative z-20 flex items-center text-lg font-medium"
-                >
-                    <AppLogoIcon className="mr-2 size-8 fill-current text-white" />
-                    {name}
-                </Link>
-            </div>
-            <div className="w-full lg:p-8">
-                <div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
+        <div className="grid min-h-svh bg-background lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:p-3">
+            <main className="flex flex-col px-6 py-6 sm:px-10 lg:px-14 lg:py-8">
+                <header className="flex items-center justify-between gap-4">
                     <Link
                         href={home()}
-                        className="relative z-20 flex items-center justify-center lg:hidden"
+                        className="rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                     >
-                        <AppLogoIcon className="h-10 fill-current text-black sm:h-12" />
+                        <AppLogo />
                     </Link>
-                    <div className="flex flex-col items-start gap-2 text-left sm:items-center sm:text-center">
-                        <h1 className="text-xl font-medium">{title}</h1>
-                        <p className="text-sm text-balance text-muted-foreground">
-                            {description}
+                    <Link
+                        href={home()}
+                        className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+                    >
+                        <ArrowLeft className="size-4" />
+                        {__('Back to tenders')}
+                    </Link>
+                </header>
+
+                <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
+                    <div className="mb-8 space-y-2">
+                        <h1 className="text-2xl font-semibold tracking-tight">
+                            {__(title)}
+                        </h1>
+                        <p className="text-sm text-muted-foreground">
+                            {__(description)}
                         </p>
                     </div>
-                    {children}
+                    <div className="flex flex-col gap-6">{children}</div>
                 </div>
-            </div>
+            </main>
+
+            {vitrine && <AuthShowcase vitrine={vitrine} />}
         </div>
     );
 }

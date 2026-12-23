@@ -26,9 +26,10 @@ export default function Login({ status, canResetPassword }: Props) {
         <>
             <Head title={__('Log in')} />
 
-            <PasskeyVerify />
-
-            <GoogleSignInButton />
+            <div className="grid gap-3">
+                <PasskeyVerify withSeparator={false} />
+                <GoogleSignInButton />
+            </div>
 
             <Form
                 {...store.form()}
